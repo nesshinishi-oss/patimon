@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パチモン — ビジュアル ギャラリー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1026;
+    --panel: #171d3d;
+    --panel2: #101531;
+    --line: #2c3566;
+    --text: #eaf0ff;
+    --sub: #9aa6d5;
+    --yellow: #ffd23e;
+    --font: 'DotGothic16', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100%;
+    background:
+      radial-gradient(1100px 520px at 50% -10%, #2a3f8a 0%, transparent 60%),
+      radial-gradient(900px 600px at 85% 110%, #5a2a6a 0%, transparent 55%),
+      linear-gradient(#0b1026, #131b3f 70%, #1d2952);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font);
+    padding: 40px 20px 64px;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 34px; }
+  .logo { font-size: clamp(34px, 7vw, 58px); letter-spacing: .12em; }
+  .logo .l1 { color: var(--yellow); text-shadow: 0 4px 0 #8a6a12, 0 0 26px rgba(255,210,62,.35); }
+  .logo .l2 { color: #fff; text-shadow: 0 4px 0 #3a457e, 0 0 26px rgba(124,201,238,.35); }
+  .sub { color: var(--sub); font-size: 13px; margin-top: 6px; letter-spacing: .08em; }
+  .note { color: #6f7cad; font-size: 11px; margin-top: 10px; }
+  main { display: grid; gap: 26px; }
+  section {
+    background: linear-gradient(180deg, rgba(23,29,61,.96), rgba(16,21,49,.96));
+    border: 3px solid #3a457e;
+    border-radius: 18px;
+    padding: 16px 16px 18px;
+    box-shadow: 0 18px 48px rgba(0,0,0,.45);
+    overflow: hidden;
+  }
+  h2 {
+    font-size: 17px; color: var(--yellow); letter-spacing: .1em;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  }
+  h2::before {
+    content: ''; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--yellow); box-shadow: 0 0 12px var(--yellow);
+  }
+  .shot {
+    display: block; width: 100%; height: auto;
+    border-radius: 12px; border: 2px solid #2c3566;
+    background: #0b1026;
+    image-rendering: auto;
+  }
+  .cap { font-size: 13px; color: var(--sub); margin-top: 10px; padding: 0 4px; }
+  footer { text-align: center; color: #6f7cad; font-size: 12px; margin-top: 38px; }
+  footer b { color: var(--sub); font-weight: normal; }
+  @media (max-width: 560px) {
+    body { padding: 26px 12px 48px; }
+    section { padding: 12px; border-radius: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="logo"><span class="l1">パチ</span><span class="l2">モン</span></h1>
+    <p class="sub">PACHIMON — ビジュアル ギャラリー</p>
+    <p class="note">※ 本家とは いっさい カンケイ ありません（カンケい あるかもしれません）</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>ワールド</h2>
+      <img class="shot" src="world.png" alt="パチもん島のワールドマップ">
+      <p class="cap">パチもん島の わかば草原。タイル 36px・44×36 の マップを Canvas で 描画。草むらを 歩くと パチモンが とびだします。</p>
+    </section>
+
+    <section>
+      <h2>バトル</h2>
+      <img class="shot" src="battle.png" alt="パチモンバトル画面">
+      <p class="cap">あらいの パチュウ (Lv12) に たいじする ニセザード (Lv18)！ ダメージポップ・ばつぐんフラッシュつき。</p>
+    </section>
+
+    <section>
+      <h2>パチモン 全21種</h2>
+      <img class="shot" src="all21.png" alt="パチモン全21種のコンタクトシート">
+      <p class="cap">御三家から 進化先、カイリュドンまで。すべて コードで リアルタイム描画。名前は 全種 本家から ほんの少し だけ 変えてある。</p>
+    </section>
+  </main>
+
+  <footer>
+    <b>パチモン</b> © 2026 パチもん製作委員会 — 画像は すべて ゲーム内の Canvas 描画から 書き出した ものです。
+  </footer>
+</div>
+</body>
+</html>
