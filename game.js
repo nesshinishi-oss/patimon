@@ -4396,6 +4396,190 @@ function bindPartyBody(bodyEl, { picker = false, onPick = null } = {}) {
     showMonDetail(Number(b.dataset.detail));
   }));
 }
+/* ------- わざの こうか ひょうじ -------
+   メニューの パチモン そうこう から、おぼえている わざの
+   いりょく・めいちゅう・こうか を くわしく みられるように する。 */
+function moveDisplayTargetKind(mv) {
+  if (!mv) return 'foe';
+  if (mv.target) return mv.target;
+  if (mv.cat === 'status') {
+    const e = mv.effect || {};
+    if (e.kind === 'heal' || e.kind === 'screen' || e.kind === 'weather'
+      || e.kind === 'haze' || e.kind === 'protect' || e.kind === 'substitute'
+      || e.kind === 'rest') return 'self';
+    if ((e.kind === 'stat' || e.kind === 'stat2') && e.target === 'self') return 'self';
+  }
+  return 'foe';
+}
+function moveTargetText(mv) {
+  const kind = moveDisplayTargetKind(mv);
+  if (kind === 'self') return 'じぶん';
+  if (kind === 'allFoes') return 'あいて ぜんいん（ダブル）';
+  if (kind === 'allAdjacent') return 'となり ぜんいん（ダブル）';
+  return 'あいて 1たい';
+}
+function movePercent(chance) {
+  return `${Math.round((Number(chance) || 0) * 100)}%`;
+}
+function moveStatusText(status, chance) {
+  const pre = chance != null ? `${movePercent(chance)}の かくりつで ` : '';
+  const map = {
+    psn: 'どく じょうたいに する',
+    tox: 'もうどく じょうたいに する',
+    par: 'まひ させる',
+    slp: 'ねむり じょうたいに する',
+    brn: 'やけど じょうたいに する',
+    frz: 'こおり じょうたいに する',
+    confuse: 'こんらん させる',
+  };
+  return `${pre}あいてを ${map[status] || `${status} じょうたいに する`}。`;
+}
+function moveStatText(target, stat, stages, chance) {
+  const who = target === 'self' ? 'じぶん' : 'あいて';
+  const label = STAT_LABELS[stat] || stat;
+  const n = Math.abs(Number(stages) || 0);
+  const dir = (Number(stages) || 0) >= 0 ? 'あげる' : 'さげる';
+  const pre = chance != null ? `${movePercent(chance)}の かくりつで ` : '';
+  return `${pre}${who}の ${label} を ${n}だんかい ${dir}。`;
+}
+function moveWeatherText(w) {
+  return { sun: 'にほんばれ', rain: 'あまごい', sand: 'すなあらし', hail: 'あられ' }[w] || w;
+}
+function moveEffectLines(mv) {
+  if (!mv) return [];
+  const lines = [];
+  const chance = mv.secondary ? mv.secondary.chance : null;
+
+  /* ダメージの きほん */
+  if (mv.fixed === 'level') {
+    lines.push('あいてに じぶんの レベルと おなじ ダメージを あたえる。');
+  } else if (mv.cat !== 'status' && mv.power > 0) {
+    lines.push('あいてに ダメージを あたえる。');
+  }
+  if (mv.storedPower) lines.push('じぶんの のうりょくが あがっている ほど いりょくが あがる。');
+  if (mv.multihit) {
+    const range = Array.isArray(mv.multihit) ? mv.multihit : [2, 5];
+    lines.push(`${range[0]}〜${range[1]}かい れんぞくで あたえる。`);
+  }
+  if (mv.charge) lines.push('1ターン ちからを ためてから あたえる。');
+  if (mv.recharge) lines.push('つかった つぎの ターンは うごけない。');
+  if (mv.onlySleep) lines.push('あいてが ねむっている ときだけ あたる。');
+  if (mv.drain) lines.push(`あたえた ダメージの ${Math.round(mv.drain * 100)}% ぶん HP を かいふく する。`);
+  if (mv.recoil) lines.push(`あたえた ダメージの ${Math.round(mv.recoil * 100)}% ぶん じぶんも ダメージを うける。`);
+  if (mv.critBonus) lines.push('クリティカルが でやすい。');
+  if (mv.priority > 0) lines.push(`せんせい +${mv.priority}。ふつうより さきに うてる。`);
+  if (mv.breaksScreens) lines.push('あいての リフレクター・ひかりのかべ を こわす。');
+  if (mv.knockoff) lines.push('あいての もちものを たたきおとす。');
+  if (mv.doubleIfStatus) lines.push('あいてが じょうたい いじょう なら いりょくが 2ばい。');
+  if (mv.defStat === 'def') lines.push('あいての ぼうぎょ で ダメージを けいさんする。');
+
+  /* ついかこうか */
+  if (mv.secondary) {
+    if (mv.secondary.status) lines.push(moveStatusText(mv.secondary.status, chance));
+    if (mv.secondary.flinch) lines.push(`${movePercent(chance)}の かくりつで あいてを ひるませる。`);
+    if (mv.secondary.stat) lines.push(moveStatText('foe', mv.secondary.stat, mv.secondary.stages, chance));
+  }
+
+  /* わざの あとで じぶんに おきる こうか */
+  const selfDrop = (s) => {
+    if (!s) return;
+    const label = STAT_LABELS[s.stat] || s.stat;
+    const n = Math.abs(Number(s.stages) || 0);
+    lines.push(`わざを つかった あと、じぶんの ${label} が ${n}だんかい ${Number(s.stages) >= 0 ? 'あがる' : 'さがる'}。`);
+  };
+  selfDrop(mv.selfAfter);
+  selfDrop(mv.selfAfter2);
+  if (mv.selfChance) {
+    const sc = mv.selfChance;
+    lines.push(`${movePercent(sc.chance)}の かくりつで じぶんの ${STAT_LABELS[sc.stat] || sc.stat} が ${Math.abs(Number(sc.stages) || 0)}だんかい ${Number(sc.stages) >= 0 ? 'あがる' : 'さがる'}。`);
+  }
+
+  /* へんかわざの こうか */
+  const e = mv.effect;
+  if (e) {
+    if (e.kind === 'stat') lines.push(moveStatText(e.target || 'foe', e.stat, e.stages));
+    else if (e.kind === 'stat2') {
+      for (const [stat, stages] of (e.stats || [])) {
+        lines.push(moveStatText(e.target || 'foe', stat, stages));
+      }
+    } else if (e.kind === 'status') {
+      const target = e.target === 'self' ? 'じぶん' : 'あいて';
+      const statusMap = {
+        psn: 'どく', tox: 'もうどく', par: 'まひ', slp: 'ねむり',
+        brn: 'やけど', frz: 'こおり', confuse: 'こんらん',
+      };
+      const status = statusMap[e.status] || e.status;
+      const tail = e.status === 'par' || e.status === 'confuse' ? 'させる' : 'じょうたいに する';
+      lines.push(`${target}を ${status} ${tail}。`);
+    } else if (e.kind === 'heal') {
+      lines.push(`じぶんの HP を さいだい HP の ${Math.round((e.ratio || 0.5) * 100)}% かいふく する。`);
+    } else if (e.kind === 'screen') {
+      const name = e.screen === 'reflect' ? 'リフレクター' : 'ひかりのかべ';
+      const cat = e.screen === 'reflect' ? 'ぶつり' : 'とくしゅ';
+      lines.push(`${e.turns || 5}ターンの あいだ、${name} で ${cat}わざの ダメージを はんぶんに する。`);
+    } else if (e.kind === 'weather') {
+      lines.push(`${e.turns || 5}ターンの あいだ、てんきを 「${moveWeatherText(e.weather)}」 に する。`);
+    } else if (e.kind === 'protect') {
+      lines.push('この ターン、あいての わざを ふせぐ。れんぞくで つかうと せいこう しにくい。');
+    } else if (e.kind === 'rest') {
+      lines.push('ねむって しまった あと、HP を ぜんかい する。');
+    } else if (e.kind === 'substitute') {
+      lines.push('HP を 4ぶんの 1 つかって、みがわりを つくる。');
+    } else if (e.kind === 'leechseed') {
+      lines.push('あいてに タネを うえつけ、まいターン HP を すいとる。');
+    } else if (e.kind === 'haze') {
+      lines.push('おたがいの のうりょく へんかを もとにもどす。');
+    }
+  }
+
+  /* 範囲わざ */
+  const kind = moveDisplayTargetKind(mv);
+  if (kind === 'allFoes') lines.push('ダブルバトルでは あいて ぜんいんに あたえる。');
+  else if (kind === 'allAdjacent') lines.push('ダブルバトルでは となり ぜんいん（みかたも ふくむ）に あたえる。');
+
+  if (!lines.length) lines.push('とくべつな こうかは ない。');
+  return lines;
+}
+function showMoveInfo(moveId, backFn, ownerName) {
+  const mv = MOVES[moveId];
+  if (!mv) { if (backFn) backFn(); return; }
+  const type = TYPES[mv.type] || { name: mv.type, color: '#888' };
+  const cat = mv.cat === 'phys' ? 'ぶつり' : mv.cat === 'spec' ? 'とくしゅ' : 'へんか';
+  const stats = [
+    ['いりょく', mv.power > 0 ? mv.power : '—'],
+    ['めいちゅう', mv.acc == null ? '—' : mv.acc],
+    ['PP', mv.pp],
+    ['せんせい', mv.priority ? (mv.priority > 0 ? `+${mv.priority}` : `${mv.priority}`) : 'ふつう'],
+  ];
+  openModal(`${mv.name} の こうか`, `
+    <div class="move-detail">
+      <div class="move-detail-head">
+        <span class="move-type-badge" style="background:${type.color}">${type.name}</span>
+        <div style="min-width:0">
+          <div class="pc-name"><b>${mv.name}</b></div>
+          <div class="mon-tags">
+            <span class="info-tag">${cat}</span>
+            <span class="info-tag">たいしょう: ${moveTargetText(mv)}</span>
+            ${mv.contact ? '<span class="info-tag">ちょくせつ さわる</span>' : ''}
+          </div>
+        </div>
+      </div>
+      <div class="move-detail-stats">
+        ${stats.map(([label, value]) => `<div class="move-detail-stat"><span>${label}</span><b>${value}</b></div>`).join('')}
+      </div>
+      <div class="move-effect-box">
+        <div class="move-effect-title">わざの こうか</div>
+        <ul class="move-effect-list">${moveEffectLines(mv).map(line => `<li>${line}</li>`).join('')}</ul>
+      </div>
+      ${ownerName ? `<p class="move-detail-note">${ownerName} が おぼえている わざ。</p>` : ''}
+      <div class="mon-actions">
+        <button class="btn btn-blue" id="move-info-back">もどる</button>
+      </div>
+    </div>`);
+  const back = $('#move-info-back');
+  if (back) back.addEventListener('click', () => { Sfx.click(); if (backFn) backFn(); });
+}
+
 function showMonDetail(idx, side = 'party') {
   const arr = side === 'box' ? G.box : G.party;
   const m = arr[idx];
@@ -4434,9 +4618,10 @@ function showMonDetail(idx, side = 'party') {
         <div class="stat-table">${statRows}</div>
         <p class="stat-note">レベル・個体値・せいかくも だいじ。</p>
         <div class="mon-ability"><b>とくせい:</b> ${ability.name}<span>${ability.desc || ''}</span></div>
-        <div class="pc-moves" style="margin-top:8px">${m.moves.map(mv => {
+        <div class="mon-moves-title">おぼえている わざ <span>タップで こうか</span></div>
+        <div class="pc-moves">${m.moves.map(mv => {
           const mvv = MOVES[mv.id];
-          return `<span class="mv" style="border-color:${TYPES[mvv.type].color}">${mvv.name} <small style="opacity:.6">${mv.pp}/${mvv.pp}PP</small></span>`;
+          return `<button type="button" class="mv mv-btn" data-move-info="${mv.id}" style="border-color:${TYPES[mvv.type].color}" title="${mvv.name} の こうか を みる">${mvv.name} <small style="opacity:.6">${mv.pp}/${mvv.pp}PP</small></button>`;
         }).join('')}</div>
         <div class="mon-actions">
           <button class="btn btn-yellow" id="detail-recall">わざを おもいだす</button>
@@ -4448,6 +4633,12 @@ function showMonDetail(idx, side = 'party') {
         </div>
       </div>
     </div>`);
+  $('#modal-body').querySelectorAll('[data-move-info]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      Sfx.click();
+      showMoveInfo(btn.dataset.moveInfo, () => showMonDetail(idx, side), monName(m));
+    });
+  });
   $('#detail-back').addEventListener('click', () => renderMenuTab(side === 'box' ? 'box' : 'party'));
   $('#detail-recall').addEventListener('click', () => showMoveReminder(idx, side));
   const leadBtn = $('#detail-lead');

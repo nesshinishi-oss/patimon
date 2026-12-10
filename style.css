@@ -812,6 +812,8 @@ body.kbd-nav .dex-cell:focus {
 .pc-hp .hp-num { font-size: 11px; }
 .pc-moves { margin-top: 5px; display: flex; gap: 4px; flex-wrap: wrap; }
 .pc-moves .mv { font-size: 10px; background: #0b1026; border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+.pc-moves .mv-btn { font-family: var(--font); color: var(--text); cursor: pointer; text-align: left; line-height: 1.4; }
+.pc-moves .mv-btn:hover, .pc-moves .mv-btn:focus-visible { border-color: var(--yellow); color: var(--yellow); }
 .pc-actions { display: flex; flex-direction: column; gap: 4px; }
 
 /* ずかん */
@@ -1076,6 +1078,34 @@ body.kbd-nav .dex-cell:focus {
 .mon-ability span { display: block; color: #6b76a8; }
 .mon-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .mon-actions .btn { font-size: 12px; padding: 7px 10px; }
+.mon-moves-title {
+  display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+  margin-top: 10px; font-size: 11px; color: var(--sub); letter-spacing: .06em;
+}
+.mon-moves-title span { font-size: 10px; color: #6b76a8; letter-spacing: 0; }
+
+/* ---- わざ こうか 詳細 ---- */
+.move-detail { display: flex; flex-direction: column; gap: 10px; }
+.move-detail-head {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--panel2); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px;
+}
+.move-type-badge {
+  flex: none; min-width: 74px; text-align: center; color: #fff; font-size: 13px; font-weight: 700;
+  border-radius: 10px; padding: 10px 12px; text-shadow: 0 1px 2px rgba(0,0,0,.45);
+}
+.move-detail-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; }
+.move-detail-stat {
+  background: #0b1026; border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 4px; text-align: center;
+}
+.move-detail-stat span { display: block; font-size: 10px; color: var(--sub); }
+.move-detail-stat b { display: block; margin-top: 2px; font-size: 16px; color: var(--yellow); }
+.move-effect-box { background: rgba(0,0,0,.18); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.move-effect-title { font-size: 11px; font-weight: 700; color: var(--yellow); letter-spacing: .08em; }
+.move-effect-list { margin: 6px 0 0 18px; font-size: 12px; line-height: 1.8; }
+.move-effect-list li { margin: 2px 0; }
+.move-detail-note { font-size: 11px; color: var(--sub); }
 
 /* ---- バッグ / ショップ ---- */
 .bag-group { margin-bottom: 14px; }
