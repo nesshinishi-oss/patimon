@@ -1142,35 +1142,35 @@ Object.assign(BADGES, {
 /* ---------- ジムリーダー / 四天王 / しまの トレーナー ---------- */
 Object.assign(TRAINERS, {
   gymleader7: {
-    name:'ジムリーダー ソラハ', color:'#9b8cd6', team:[['kazewashi',112],['dokubane',113],['haganehane',114],['soramame',115],['tenpestral',118]],
+    name:'ジムリーダー ソラハ', color:'#9b8cd6', team:[['kazewashi',112],['venomwing',113],['steelfeather',114],['pijonking',115],['tenpestral',118]],
     reward:15000, badge:'sky',
     pre:'ようこそ 幻影諸島へ。そらの ジムリーダー、ソラハだ。かぜの うたを きいてみせて！',
     lose:'かぜが やんだ…',
     after:'そらの バッジを どうぞ。つぎは ベノム霧林へ。どくの ジムが まっているわ。',
   },
   gymleader8: {
-    name:'ジムリーダー ドクガ', color:'#a05fa8', team:[['hedoron',122],['venomwing',123],['moufu',124],['dokunuma',125],['venomirage',128]],
+    name:'ジムリーダー ドクガ', color:'#a05fa8', team:[['hedoron',122],['venomwing',123],['moufu',124],['venomgear',125],['venomirage',128]],
     reward:17000, badge:'venom',
     pre:'ベノム霧林へ ようこそ。どくの ジムリーダー、ドクガだ。ゆっくり ねむって いきな。',
     lose:'おれの どくが きれた…',
     after:'どくの バッジを もっていけ。つぎの 錆鉄の工場は、かたい ヤツら ばかりだ。',
   },
   gymleader9: {
-    name:'ジムリーダー テツザン', color:'#8f9fb0', team:[['suchiirun',132],['steelfeather',133],['boltmirage',134],['kugiru',135],['forgegolem',138]],
+    name:'ジムリーダー テツザン', color:'#8f9fb0', team:[['suchiirun',132],['steelfeather',133],['boltmirage',134],['giagias',135],['forgegolem',138]],
     reward:19000, badge:'iron',
     pre:'よく きた。錆鉄の ジムリーダー、テツザンだ。おれの はがねは さびない！',
     lose:'はがねが ひび割れた…',
     after:'はがねの バッジを もっていけ。闘技の巨蛋は この さきだ。',
   },
   gymleader10: {
-    name:'ジムリーダー ゴウケン', color:'#c0504d', team:[['kakugou',142],['daichigouzan',143],['yamiookami',144],['kobushi',145],['saikyouzan',148]],
+    name:'ジムリーダー ゴウケン', color:'#c0504d', team:[['kakugou',142],['daichigouzan',143],['yamiookami',144],['seikenshi',145],['saikyouzan',148]],
     reward:22000, badge:'combat',
     pre:'闘技の巨蛋へ ようこそ！ かくとうの ジムリーダー、ゴウケンだ。こぶしで かたろう！',
     lose:'おれの こぶしが とどかなかった…',
     after:'かくとうの バッジを もっていけ。幻影の都では、こころの つよさが ためされる。',
   },
   gymleader11: {
-    name:'ジムリーダー ファントム', color:'#7b5ea7', team:[['kagerou',152],['ghostarmor',153],['dreamirage',154],['hitodama',155],['phantomirage',158]],
+    name:'ジムリーダー ファントム', color:'#7b5ea7', team:[['kagerou',152],['ghostarmor',153],['dreamirage',154],['zashikiwarashioh',155],['phantomirage',158]],
     reward:25000, badge:'phantom',
     pre:'幻影の都へ ようこそ。ゴーストの ジムリーダー、ファントムだ。ゆめの なかで あそぼう。',
     lose:'ゆめが さめた…',
@@ -1193,7 +1193,7 @@ Object.assign(TRAINERS, {
   },
   elite2: {
     name:'四天王 ヴァルガ', color:'#8f9fb0', elite:true, eliteNext:'elite3', reward:45000,
-    team:[['forgegolem',180],['steelfeather',180],['boltmirage',180],['saikyouzan',180],['gansekimirage',180],['haganehane',180]],
+    team:[['forgegolem',180],['steelfeather',180],['boltmirage',180],['saikyouzan',180],['gansekimirage',180],['haganeou',180]],
     pre:'四天王、ヴァルガ。おれの はがねは、ゆめも くだく。',
     lose:'…おれの はがねが、おれた。',
     after:'ゆけ。つぎの 相手は もっと やさしい。たぶん、な。',
