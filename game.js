@@ -2785,6 +2785,14 @@ async function interact() {
 }
 
 /* ---------------- つり ---------------- */
+/* 幻影諸島の 水辺は ミラージュずかんの 未進化形だけ。
+   テーブルが ない ゾーンでも、既存地方の field テーブルには
+   おちないように する。 */
+const MIRAGE_ZONES = new Set([
+  'mirageport', 'prismfields', 'glassbay', 'venomwood', 'starfall',
+  'ironworks', 'voidmarsh', 'colossus', 'phantomcity', 'mirrorlake',
+  'dragonpeak', 'elitegate', 'elitehall',
+]);
 let fishing = false;
 async function tryFish() {
   if (fishing || battleActive) return;
@@ -2794,7 +2802,24 @@ async function tryFish() {
     await dialog('つりざおを たおして… ぽちゃん。');
     await wait(650);
     const zone = zoneAt(player.tx, player.ty);
-    const enc = WATER_ENCOUNTERS[zone] || WATER_ENCOUNTERS.field;
+    const enc = WATER_ENCOUNTERS[zone]
+      || (MIRAGE_ZONES.has(zone) ? null : WATER_ENCOUNTERS.field);
+    if (!enc || !enc.table) {
+      await dialog('… ここには まだ さかなが いないようだ。');
+      return;
+    }
+    let table = enc.table;
+    if (MIRAGE_ZONES.has(zone)) {
+      table = {};
+      for (const [id, w] of Object.entries(enc.table)) {
+        const sp = SPECIES[id];
+        if (sp && sp.from == null) table[id] = w;
+      }
+    }
+    if (!Object.keys(table).length) {
+      await dialog('… ここには まだ さかなが いないようだ。');
+      return;
+    }
     if (Math.random() < 0.28) {
       await dialog('… あたりは しずかだ。つれなかった。');
       return;
@@ -2802,7 +2827,7 @@ async function tryFish() {
     await dialog('あたりだ！ ひきあげろ！');
     Sfx.pop();
     await wait(300);
-    const speciesId = weightedPick(enc.table);
+    const speciesId = weightedPick(table);
     const level = ri(enc.level[0], enc.level[1]);
     await startBattle(makeMon(speciesId, level), { fishing: true });
   } finally {
@@ -3144,7 +3169,16 @@ async function triggerEncounter(override) {
   if (battleActive) return;
   const zone = zoneAt(player.tx, player.ty);
   const enc = ENCOUNTERS[zone] || ENCOUNTERS.field;
-  const table = override && override.table ? override.table : enc.table;
+  let table = override && override.table ? override.table : enc.table;
+  /* 幻影諸島の 草むらは 未進化形だけ。しんか後が まざっても ここで おとす。 */
+  if (!override && MIRAGE_ZONES.has(zone)) {
+    table = {};
+    for (const [id, w] of Object.entries(enc.table)) {
+      const sp = SPECIES[id];
+      if (sp && sp.from == null) table[id] = w;
+    }
+  }
+  if (!Object.keys(table).length) return;
   const lv = override && override.level ? override.level : enc.level;
   const speciesId = weightedPick(table);
   const level = ri(lv[0], lv[1]);

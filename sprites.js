@@ -376,8 +376,11 @@ function spriteKit(a, id) {
   const h = _spriteHash(key + '|' + a.shape);
   const nib = n => (h >>> ((n % 8) * 4)) & 15;
   const sh = a.shape;
-  let cat = 'beast';
-  if (['bird', 'owl', 'bat', 'bee', 'beetle', 'peacock', 'moth', 'mantis', 'griffin', 'phoenix'].indexOf(sh) >= 0) cat = 'air';
+  const cp = (typeof CRITTER_PLANS !== 'undefined') ? CRITTER_PLANS[sh] : null;
+  let cat = (cp && cp.cat) || 'beast';
+  if (cp) {
+    /* かたち ごとの ぶんるい (CRITTER_PLANS.cat) を そのまま つかう */
+  } else if (['bird', 'owl', 'bat', 'bee', 'beetle', 'peacock', 'moth', 'mantis', 'griffin', 'phoenix'].indexOf(sh) >= 0) cat = 'air';
   else if (['fish', 'ray', 'jelly', 'squid', 'crab', 'seahorse', 'eel', 'turtle', 'thundereel', 'leviathan', 'seadragon'].indexOf(sh) >= 0) cat = 'water';
   else if (['ghost', 'orb', 'crystal', 'snowball', 'star'].indexOf(sh) >= 0) cat = 'float';
   else if (['seed', 'sprout', 'treant', 'flower', 'cactus', 'mushroom'].indexOf(sh) >= 0) cat = 'plant';
@@ -413,6 +416,18 @@ function spriteKit(a, id) {
   kit.plume = cat === 'plant';
   kit.streamers = (cat === 'air' && nib(12) < 8) || (cat === 'float' && nib(12) < 4);
   kit.emblem = (cat === 'human' || (big && nib(13) < 5)) ? 1 + nib(13) % 3 : 0;
+
+  /* 新しい ベース (CRITTER_PLANS) は 本体だけで シルエットを
+     つくるので、おなじ しっぽ・はね・ツノが 二じゅうに ならないよう
+     追加パーツを 切る。 */
+  if (cp) {
+    kit.wings = false; kit.cape = false; kit.tail = false;
+    kit.backfin = false; kit.tentacles = false; kit.auraRing = false;
+    kit.horns = false; kit.crest = false; kit.antennae = false;
+    kit.shoulders = false; kit.spikes = 0; kit.plume = false;
+    kit.streamers = false; kit.emblem = 0; kit.extra = 0; kit.wisp = 0;
+    kit.orbits = 0;
+  }
 
   _SPRITE_KITS.set(key, kit);
   return kit;
@@ -681,7 +696,8 @@ function drawPachimon(ctx, speciesId, x, y, scale, time, opts = {}) {
   ctx.save();
   ctx.translate(x, y);
 
-  const bob = a.shape === 'ghost'
+  const _cp = (typeof CRITTER_PLANS !== 'undefined') ? CRITTER_PLANS[a.shape] : null;
+  const bob = (a.shape === 'ghost' || (_cp && _cp.float))
     ? Math.sin(t / 500) * 6 * scale
     : Math.abs(Math.sin(t / 380)) * -2.5 * scale;
   ctx.translate(0, bob);
@@ -746,7 +762,8 @@ function limb(ctx, x1, y1, x2, y2, color, w) {
 
 function drawShape(ctx, a, t, id) {
   EYE_STYLE = a.eyes || 'dot';
-  const floating = a.shape === 'ghost' || a.shape === 'jelly' || a.shape === 'orb';
+  const _cp = (typeof CRITTER_PLANS !== 'undefined') ? CRITTER_PLANS[a.shape] : null;
+  const floating = a.shape === 'ghost' || a.shape === 'jelly' || a.shape === 'orb' || (_cp && _cp.float);
   shadow(ctx, floating ? 34 : 44, 10, floating ? 0.1 : 0.18);
   const fns = {
     mouse: _mouse, lizard: _lizard, turtle: _turtle, seed: _seed, sprout: _sprout,
@@ -766,7 +783,7 @@ function drawShape(ctx, a, t, id) {
   };
   const fn = a.shape === 'pink'
     ? (a.variant === 'ball' ? _purin : _yadon)
-    : (fns[a.shape] || _mouse);
+    : (fns[a.shape] || ((typeof CRITTER_PLANS !== 'undefined' && CRITTER_PLANS[a.shape] && typeof _critter === 'function') ? _critter : _mouse));
   /* シルエットを つくる 追加パーツ (うしろ側 → からだ → まえ側) */
   const kit = spriteKit(a, id);
   _addonsBack(ctx, a, kit, t);

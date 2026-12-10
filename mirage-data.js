@@ -1102,10 +1102,19 @@ for (const z of Object.keys(ENCOUNTERS)) {
 }
 
 Object.assign(WATER_ENCOUNTERS, {
-  mirageport: { name:'ミラージュ港の 海', level:[100,106], table:{ kooriuo:14, mizushizuku:14, purizumo:6, prismlevia:1, dokunuma:8, icerevia:1, kairyuu:3, deeptide:3, glissadee:2, monsoon:2 } },
-  glassbay: { name:'ガラスの入り江の 海', level:[108,114], table:{ kooriuo:16, mizushizuku:12, purizumo:8, icerevia:2, kairyuu:3, deeptide:4, abysseaegis:2, glissadee:3 } },
-  mirrorlake: { name:'鏡の湖の 水面', level:[138,144], table:{ purizumo:12, prismlevia:3, icerevia:3, kooriuo:12, mizushizuku:10, kuragen:5, deeptide:4, abysseaegis:3, kairyuu:3 } },
-  voidmarsh: { name:'虚ろの湿原の 水たまり', level:[124,130], table:{ dokunuma:12, hedoron:8, venomirage:1, yukimi:8, koorikage:4, kuragen:4, toxifrog:4, kairyuu:2 } },
+  mirageport: { name:'ミラージュ港の 海', level:[100,106], table:{ kooriuo:18, mizushizuku:18, dokunuma:10, wakagusa:8, tsuchimomo:6, uroko:4 } },
+  prismfields: { name:'プリズム草原の 小川', level:[104,110], table:{ mizushizuku:18, kooriuo:14, wakagusa:10, dokunuma:8, tsuchimomo:6 } },
+  glassbay: { name:'ガラスの入り江の 海', level:[108,114], table:{ kooriuo:20, mizushizuku:16, kooriryuu:8, uroko:6, kooribane:6 } },
+  venomwood: { name:'ベノム霧林の 沼', level:[112,118], table:{ dokunuma:20, kusabine:10, tsuchimomo:8, yukimi:6, mizushizuku:4 } },
+  starfall: { name:'星降りの丘の 泉', level:[116,122], table:{ mizushizuku:16, yukimi:10, kooribane:8, tsuchimomo:6, kooriuo:6 } },
+  ironworks: { name:'錆鉄の工場の 排水路', level:[120,126], table:{ ishiden:16, dokunuma:12, kooriuo:10, tsuchikozou:8, kusabine:6 } },
+  voidmarsh: { name:'虚ろの湿原の 水たまり', level:[124,130], table:{ dokunuma:20, yukimi:12, kusabine:8, tsuchimomo:8, kooribane:4 } },
+  colossus: { name:'闘技の巨蛋の 地下水', level:[128,134], table:{ tsuchikozou:16, ishiden:12, dokunuma:10, tsuchimomo:8, mizushizuku:4 } },
+  phantomcity: { name:'幻影の都の 水路', level:[133,139], table:{ mizushizuku:16, yukimi:10, dokunuma:10, kooribane:6, uroko:4 } },
+  mirrorlake: { name:'鏡の湖の 水面', level:[138,144], table:{ mizushizuku:18, kooriuo:16, yukimi:10, kooriryuu:6, kooribane:6 } },
+  dragonpeak: { name:'竜骨の霊峰の 雪解け水', level:[144,150], table:{ kooriryuu:14, uroko:12, kooriuo:12, yukimi:6, kooribane:4, kokuryuu:4 } },
+  elitegate: { name:'四天王の門の 滝つぼ', level:[152,160], table:{ uroko:12, kooriryuu:12, kokuryuu:8, mizushizuku:8, kooriuo:8 } },
+  elitehall: { name:'四天王の間の 泉', level:[180,180], table:{ uroko:10, kooriryuu:10, mizushizuku:8, kooriuo:8, kokuryuu:4 } },
 });
 
 /* ---------- レベル帯 ---------- */
