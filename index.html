@@ -13,15 +13,15 @@
 <body>
 <div id="app">
 
-  <!-- ================= ワールドマップ ================= -->
+  <!-- ================= ワールド�EチE�E ================= -->
   <canvas id="world"></canvas>
   <div id="vignette"></div>
 
   <div id="hud" class="hidden">
     <div class="hud-left">
       <div class="zone-pill" id="zone-pill">わかば草原</div>
-      <div class="secret-pill hidden" id="secret-pill">🏰 秘密の館 <span id="secret-floor-hud">1</span>階</div>
-      <div class="objective-pill" id="objective-pill" title=""><span class="obj-label">もくてき</span><span id="objective-text">…</span></div>
+      <div class="secret-pill hidden" id="secret-pill">🏰 秘寁E�E館 <span id="secret-floor-hud">1</span>隁E/div>
+      <div class="objective-pill" id="objective-pill" title=""><span class="obj-label">もくてぁE/span><span id="objective-text">…</span></div>
       <div class="lead-card" id="lead-card">
         <span id="lead-name"></span>
         <div class="hp-bar"><i id="lead-hp"></i></div>
@@ -30,15 +30,15 @@
     </div>
     <div class="hud-right">
       <div class="money-pill">💰 <span id="money">0</span>パチ</div>
-      <div class="ball-pill">⚪ パチボール <span id="ballcount">0</span></div>
-      <button class="btn btn-blue hidden" id="btn-bike" title="じてんしゃにのる／おりる">🚲 <span id="bike-state">のる</span><span class="key">B</span></button>
-      <button class="btn btn-blue" id="btn-map">マップ<span class="key">N</span></button>
+      <div class="ball-pill">⚪ パチボ�Eル <span id="ballcount">0</span></div>
+      <button class="btn btn-blue hidden" id="btn-bike" title="じてんしめE��のる／おりる">🚲 <span id="bike-state">のめE/span><span class="key">B</span></button>
+      <button class="btn btn-blue" id="btn-map">マッチEspan class="key">N</span></button>
       <button class="btn btn-yellow" id="btn-menu">メニュー<span class="key">M</span></button>
     </div>
-    <div class="hud-hint" id="hud-hint">WASD/矢印で移動　・　E/Enterで話しかけ・調べる　・　Mでメニュー　・　Nでマップ</div>
+    <div class="hud-hint" id="hud-hint">WASD/矢印で移動　・　E/Enterで話しかけ�E調べる　・　Mでメニュー　・　NでマッチE/div>
   </div>
 
-  <!-- タッチ操作 -->
+  <!-- タチE��操佁E-->
   <div id="pad" class="hidden">
     <div class="dpad">
       <button class="dp up" data-dir="up">▲</button>
@@ -63,10 +63,10 @@
       </div>
       <h1 class="logo"><span class="l1">パチ</span><span class="l2">モン</span></h1>
       <p class="logo-sub">PACHIMON - PachiMonster Collection RPG</p>
-      <p class="logo-note">※ 本家とは いっさい カンケイ ありません（カンケイ あるかもしれません）</p>
+      <p class="logo-note">※ 本家とは ぁE��さい カンケイ ありません�E�カンケイ あるかもしれません�E�E/p>
       <div class="title-menu">
         <button class="btn btn-yellow btn-big" id="btn-new">はじめから</button>
-        <button class="btn btn-blue btn-big" id="btn-continue">つづきから</button>
+        <button class="btn btn-blue btn-big" id="btn-continue">つづきかめE/button>
       </div>
       <div class="slot-picker hidden" id="slot-picker">
         <div class="slot-picker-head">
@@ -75,12 +75,12 @@
         </div>
         <div class="slot-list" id="slot-list"></div>
         <div class="slot-picker-foot">
-          <p class="kbd-note">↑↓ ・ Enter で選ぶ ・ Esc で戻る</p>
-          <button class="btn btn-blue" id="btn-slot-back">戻る</button>
+          <p class="kbd-note">↑�E ・ Enter で選ぶ ・ Esc で戻めE/p>
+          <button class="btn btn-blue" id="btn-slot-back">戻めE/button>
         </div>
       </div>
-      <p class="kbd-note">キーボード: ↑↓←→ で選ぶ ・ Enter で決定</p>
-      <p class="title-foot">© 2026 パチもん製作委員会</p>
+      <p class="kbd-note">キーボ�EチE ↑�E←�E で選ぶ ・ Enter で決宁E/p>
+      <p class="title-foot">© 2026 パチもん製作委員企E/p>
     </div>
   </section>
 
@@ -90,14 +90,14 @@
       <div class="intro-head">
         <canvas id="prof-canvas" width="120" height="150"></canvas>
         <div class="intro-text">
-          <p class="prof-name">パチモンけんきゅうの きょじん ハカセ</p>
-          <p>わかい トレーナーよ！ どの パチモンと たびに でるか、 えらびたまえ！</p>
+          <p class="prof-name">パチモンけんきゅぁE�E きょじん ハカセ</p>
+          <p>わかぁEトレーナ�Eよ！Eどの パチモンと た�Eに でるか、Eえらびたまえ！E/p>
         </div>
       </div>
       <div class="starter-cards" id="starter-cards"></div>
-      <p class="kbd-note">↑↓←→ で選ぶ ・ Enter で決定</p>
+      <p class="kbd-note">↑�E←�E で選ぶ ・ Enter で決宁E/p>
       <div class="intro-actions">
-        <button class="btn btn-blue" id="btn-back-title">タイトルにもどる</button>
+        <button class="btn btn-blue" id="btn-back-title">タイトルにもどめE/button>
       </div>
     </div>
   </section>
@@ -106,8 +106,8 @@
   <section id="battle-screen" class="screen hidden">
     <div class="battle-field">
       <div class="weather-badge hidden" id="weather-badge"></div>
-      <div class="net-badge hidden" id="net-badge">🌐 ネットたいせん ・ Lv50</div>
-      <div class="secret-badge hidden" id="secret-badge">🏰 秘密の館 1階</div>
+      <div class="net-badge hidden" id="net-badge">🌐 ネットたぁE��めE・ Lv50</div>
+      <div class="secret-badge hidden" id="secret-badge">🏰 秘寁E�E館 1隁E/div>
       <div class="field-effects" id="field-effects"></div>
       <div class="move-fx-layer" id="move-fx-layer"></div>
       <div class="combatant enemy" id="enemy-combatant">
@@ -187,21 +187,21 @@
     </div>
   </section>
 
-  <!-- ================= 汎用オーバーレイ ================= -->
+  <!-- ================= 汎用オーバ�Eレイ ================= -->
   <div id="modal" class="overlay hidden">
     <div class="modal-box">
       <div class="modal-head">
         <h2 id="modal-title">メニュー</h2>
-        <button class="btn btn-close" id="modal-close">✕</button>
+        <button class="btn btn-close" id="modal-close">✁E/button>
       </div>
       <div class="modal-tabs hidden" id="modal-tabs">
-        <button data-tab="party">パーティ</button>
-        <button data-tab="guide">ガイド</button>
+        <button data-tab="party">パ�EチE��</button>
+        <button data-tab="guide">ガイチE/button>
         <button data-tab="box">ボックス</button>
         <button data-tab="bag">バッグ</button>
-        <button data-tab="dex">パチずかん</button>
+        <button data-tab="dex">パチずかめE/button>
         <button data-tab="online">たいせん</button>
-        <button data-tab="system">設定</button>
+        <button data-tab="system">設宁E/button>
       </div>
       <div class="modal-body" id="modal-body"></div>
     </div>
@@ -221,13 +221,13 @@
   <div id="screen-flash"></div>
 </div>
 
-<script src="data.js?v=32"></script>
-<script src="mirage-data.js?v=32"></script>
-<script src="sprites.js?v=32"></script>
-<script src="mirage-sprites.js?v=32"></script>
-<script src="game.js?v=32"></script>
-<script src="mirage-world.js?v=32"></script>
-<script src="battle.js?v=32"></script>
-<script src="online.js?v=32"></script>
+<script src="data.js?v=34"></script>
+<script src="mirage-data.js?v=34"></script>
+<script src="sprites.js?v=34"></script>
+<script src="mirage-sprites.js?v=34"></script>
+<script src="game.js?v=34"></script>
+<script src="mirage-world.js?v=34"></script>
+<script src="battle.js?v=34"></script>
+<script src="online.js?v=34"></script>
 </body>
 </html>

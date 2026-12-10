@@ -701,6 +701,323 @@ Object.assign(SPECIES, {
   },
 });
 
+/* ---------- 新規パチモン 第2弾 (40) ----------
+   幻影諸島の 草むらに 出るのは、ここに いる しんか前の
+   すがただけ。どの 系統も さいごまで しんかする。 */
+Object.assign(SPECIES, {
+  /* ==== 3だんしんか 13: でんき / くさ ==== */
+  bibiri: {
+    id:'bibiri', name:'ビビリ', types:['electric'],
+    base:{hp:48,atk:52,def:45,spa:58,spd:48,spe:62}, catch:150, exp:72, growth:'mediumFast', ability:'static',
+    evolve:{ level:32, into:'denkisou' },
+    learn:[[1,'thundershock'],[1,'growl'],[5,'vinewhip'],[9,'thunderwave'],[13,'razorleaf'],[17,'spark'],[21,'miragebolt'],[25,'leechseed'],[29,'thunderbolt']],
+    desc:'でんきを まとった ちいさな はっぱむし。おどろくと しげみごと ひかって しまう。',
+  },
+  denkisou: {
+    id:'denkisou', name:'デンキソウ', types:['electric','grass'],
+    base:{hp:72,atk:70,def:66,spa:90,spd:72,spe:82}, catch:85, exp:145, growth:'mediumFast', ability:'lightningrod',
+    evolve:{ level:54, into:'raikouju' },
+    learn:[[1,'thundershock'],[1,'vinewhip'],[1,'spark'],[1,'miragebolt'],[24,'razorleaf'],[28,'energyball'],[32,'thunderbolt'],[36,'seedcannon'],[40,'thunder'],[44,'mirageleaf']],
+    desc:'かみなりを すう くさの パチモン。はっぱの さきに たまった でんきで よるを てらす。',
+  },
+  raikouju: {
+    id:'raikouju', name:'ライコウジュ', types:['electric','grass'],
+    base:{hp:100,atk:98,def:92,spa:138,spd:108,spe:124}, catch:15, exp:338, growth:'mediumFast', ability:'lightningrod',
+    from:'denkisou', evoStage:3,
+    learn:[[1,'thunderbolt'],[1,'energyball'],[1,'thunder'],[1,'mirageleaf'],[34,'leafstorm'],[40,'solarbeam'],[46,'thunderstorm'],[52,'photosynth'],[58,'ioncannon'],[66,'petalstorm']],
+    desc:'らいうんの したで そだつ でんきの たいぼく。その えだに ふれると しびれる。',
+  },
+
+  /* ==== 3だんしんか 14: ほのお / はがね ==== */
+  kajiba: {
+    id:'kajiba', name:'カジバ', types:['fire'],
+    base:{hp:50,atk:60,def:48,spa:52,spd:45,spe:58}, catch:150, exp:72, growth:'mediumSlow', ability:'blaze',
+    evolve:{ level:33, into:'kouba' },
+    learn:[[1,'ember'],[1,'growl'],[5,'metalclaw'],[9,'willowisp'],[13,'firepunch'],[17,'flamewheel'],[21,'heatveil'],[25,'blazeclaw'],[29,'fireblast']],
+    desc:'かじばの ゆうれいと よばれる こがねの こ。からだの すきまから ひのこが もれる。',
+  },
+  kouba: {
+    id:'kouba', name:'コウバ', types:['fire','steel'],
+    base:{hp:78,atk:92,def:82,spa:72,spd:66,spe:70}, catch:85, exp:145, growth:'mediumSlow', ability:'heatproof',
+    evolve:{ level:55, into:'haganeou' },
+    learn:[[1,'ember'],[1,'metalclaw'],[1,'flamewheel'],[1,'blazeclaw'],[26,'irondefense'],[30,'firepunch'],[34,'metalspike'],[38,'flashcannon'],[42,'heatveil'],[46,'ironstorm']],
+    desc:'かじばの たたきだいで そだった はがねの けもの。つめは やけた てつの いろ。',
+  },
+  haganeou: {
+    id:'haganeou', name:'ハガネオウ', types:['fire','steel'],
+    base:{hp:105,atk:132,def:128,spa:100,spd:92,spe:100}, catch:16, exp:338, growth:'mediumSlow', ability:'heatproof',
+    from:'kouba', evoStage:3,
+    learn:[[1,'flareblitz'],[1,'ironstorm'],[1,'fireblast'],[1,'titaniumcrash'],[36,'flareblitz'],[42,'flashcannon'],[48,'infernowave'],[54,'ironstorm'],[60,'heatveil'],[68,'finalblow']],
+    desc:'やまの かじばを まもる てつの おう。その たてがわは どんな ほのおも はねかえす。',
+  },
+
+  /* ==== 3だんしんか 15: じめん / フェアリー ==== */
+  tsuchimomo: {
+    id:'tsuchimomo', name:'ツチモモ', types:['ground'],
+    base:{hp:58,atk:48,def:52,spa:50,spd:48,spe:42}, catch:160, exp:68, growth:'mediumSlow', ability:'cutecharm',
+    evolve:{ level:32, into:'sabakuri' },
+    learn:[[1,'tackle'],[1,'mudslap'],[5,'fairywind'],[9,'bulldoze'],[13,'charm'],[17,'dig'],[21,'drainingkiss'],[25,'earthpower'],[29,'moonblast']],
+    desc:'つちの なかで ねむる ももの ような パチモン。あたたかい じめんを このんで すむ。',
+  },
+  sabakuri: {
+    id:'sabakuri', name:'サバクリ', types:['ground','fairy'],
+    base:{hp:88,atk:66,def:78,spa:76,spd:72,spe:58}, catch:85, exp:142, growth:'mediumSlow', ability:'cutecharm',
+    evolve:{ level:54, into:'daichihime' },
+    learn:[[1,'mudslap'],[1,'fairywind'],[1,'bulldoze'],[1,'drainingkiss'],[26,'dig'],[30,'earthpower'],[34,'moonblast'],[38,'sandclaw'],[42,'playrough'],[46,'earthpillar']],
+    desc:'さばくに さく はなの つぼみが そだった すがた。あしあとには きんいろの すな が のこる。',
+  },
+  daichihime: {
+    id:'daichihime', name:'ダイチヒメ', types:['ground','fairy'],
+    base:{hp:125,atk:82,def:118,spa:118,spd:112,spe:105}, catch:15, exp:335, growth:'mediumSlow', ability:'filter',
+    from:'sabakuri', evoStage:3,
+    learn:[[1,'earthpower'],[1,'moonblast'],[1,'playrough'],[1,'earthpillar'],[36,'earthpower'],[42,'dazzlinggleam'],[48,'terraquake'],[54,'moonblast'],[60,'earthpillar'],[68,'radiance']],
+    desc:'だいちの めぐみを まもる ひめ。その あしもとから はなと みどりが あふれでる。',
+  },
+
+  /* ==== 3だんしんか 16: どく / はがね ==== */
+  dokukiba: {
+    id:'dokukiba', name:'ドクキバ', types:['poison'],
+    base:{hp:52,atk:58,def:50,spa:48,spd:44,spe:56}, catch:150, exp:72, growth:'mediumSlow', ability:'poisonpoint',
+    evolve:{ level:34, into:'dokuhagane' },
+    learn:[[1,'poisonsting'],[1,'leer'],[5,'metalclaw'],[9,'acidveil'],[13,'toxicclaw'],[17,'venoshock'],[21,'metalspike'],[25,'corrode'],[29,'sludgebomb']],
+    desc:'どくを ふくむ ちいさな きばの パチモン。かみつかれると てつの ように かたくなる。',
+  },
+  dokuhagane: {
+    id:'dokuhagane', name:'ドクハガネ', types:['poison','steel'],
+    base:{hp:80,atk:86,def:88,spa:70,spd:68,spe:58}, catch:85, exp:145, growth:'mediumSlow', ability:'ironbarbs',
+    evolve:{ level:56, into:'venomgear' },
+    learn:[[1,'poisonsting'],[1,'metalclaw'],[1,'toxicclaw'],[1,'metalspike'],[26,'venoshock'],[30,'irondefense'],[34,'sludgebomb'],[38,'flashcannon'],[42,'toxic'],[46,'plaguewind']],
+    desc:'さびた よろいを まとった どくの けもの。その トゲに さされると はがねも とける。',
+  },
+  venomgear: {
+    id:'venomgear', name:'ヴェノムギア', types:['poison','steel'],
+    base:{hp:108,atk:118,def:132,spa:104,spd:98,spe:100}, catch:16, exp:338, growth:'mediumSlow', ability:'ironbarbs',
+    from:'dokuhagane', evoStage:3,
+    learn:[[1,'sludgebomb'],[1,'flashcannon'],[1,'ironstorm'],[1,'venomstorm'],[38,'sludgewave'],[44,'flashcannon'],[50,'plaguewind'],[56,'railcannon'],[62,'venomstorm'],[70,'titaniumcrash']],
+    desc:'どくの はがねを きたえた きかいの ような パチモン。まわる ギアから どくの けむりが でる。',
+  },
+
+  /* ==== 3だんしんか 17: エスパー / あく ==== */
+  yomibito: {
+    id:'yomibito', name:'ヨミビト', types:['psychic'],
+    base:{hp:52,atk:42,def:48,spa:64,spd:56,spe:52}, catch:150, exp:74, growth:'slow', ability:'owntempo',
+    evolve:{ level:33, into:'kurayami' },
+    learn:[[1,'confusion'],[1,'leer'],[5,'psybeam'],[9,'hypnosis'],[13,'confuseray'],[17,'shadowclaw'],[21,'miragemind'],[25,'darkpulse'],[29,'psychic']],
+    desc:'よみの よるに あらわれる ちいさな みこ。ひとみの おくに 星が うかぶ。',
+  },
+  kurayami: {
+    id:'kurayami', name:'クラヤミ', types:['psychic','dark'],
+    base:{hp:76,atk:58,def:68,spa:96,spd:82,spe:70}, catch:85, exp:148, growth:'slow', ability:'infiltrator',
+    evolve:{ level:55, into:'yominoou' },
+    learn:[[1,'psybeam'],[1,'hypnosis'],[1,'darkpulse'],[1,'miragemind'],[26,'confuseray'],[30,'shadowball'],[34,'psychowave'],[38,'nightclaw'],[42,'nastyplot'],[46,'nightfall']],
+    desc:'くらやみの なかで ひかる めを もつ みこ。その こえは ゆめの そこから ひびく。',
+  },
+  yominoou: {
+    id:'yominoou', name:'ヨミノオウ', types:['psychic','dark'],
+    base:{hp:100,atk:80,def:92,spa:140,spd:110,spe:118}, catch:14, exp:342, growth:'slow', ability:'infiltrator',
+    from:'kurayami', evoStage:3,
+    learn:[[1,'psychic'],[1,'darkpulse'],[1,'shadowball'],[1,'nightfall'],[38,'psychowave'],[44,'nastyplot'],[50,'blackhole'],[56,'futuresight'],[62,'astralbeam'],[70,'voidwave']],
+    desc:'よみの くにを しはいする おう。その ひとみを のぞいた ものは みらいを みるという。',
+  },
+
+  /* ==== 3だんしんか 18: むし / でんき ==== */
+  denkimushi: {
+    id:'denkimushi', name:'デンキムシ', types:['bug'],
+    base:{hp:46,atk:54,def:46,spa:52,spd:44,spe:66}, catch:160, exp:70, growth:'mediumFast', ability:'compoundeyes',
+    evolve:{ level:30, into:'jiraibachi' },
+    learn:[[1,'stringshot'],[1,'bugbite'],[5,'thundershock'],[9,'thunderwave'],[13,'spark'],[17,'prismsting'],[21,'voltfeather'],[25,'agility'],[29,'thunderbolt']],
+    desc:'でんきを まとった ちいさな むし。あしの さきで かみなりを つくる。',
+  },
+  jiraibachi: {
+    id:'jiraibachi', name:'ジライバチ', types:['bug','electric'],
+    base:{hp:68,atk:82,def:64,spa:76,spd:62,spe:104}, catch:85, exp:143, growth:'mediumFast', ability:'technician',
+    evolve:{ level:52, into:'raijinmoth' },
+    learn:[[1,'bugbite'],[1,'thundershock'],[1,'spark'],[1,'prismsting'],[24,'thunderwave'],[28,'xscissor'],[32,'staticclaw'],[36,'thunderbolt'],[40,'swarmwave'],[44,'thunderstorm']],
+    desc:'はねの さきから でんきの はりを とばす はち。すばやさで あいてを おいかける。',
+  },
+  raijinmoth: {
+    id:'raijinmoth', name:'ライジンモス', types:['bug','electric'],
+    base:{hp:96,atk:112,def:90,spa:130,spd:100,spe:130}, catch:13, exp:340, growth:'mediumFast', ability:'technician',
+    from:'jiraibachi', evoStage:3,
+    learn:[[1,'xscissor'],[1,'thunderbolt'],[1,'swarmwave'],[1,'staticclaw'],[34,'bugbuzz'],[40,'thunder'],[46,'illusionscale'],[52,'thunderstorm'],[58,'carapacecrush'],[66,'ioncannon']],
+    desc:'かみなりの よるに あらわれる ちょう。はばたきが らいめいを よびよせる。',
+  },
+
+  /* ==== 3だんしんか 19: ドラゴン / こおり ==== */
+  kooriryuu: {
+    id:'kooriryuu', name:'コオリリュウ', types:['dragon'],
+    base:{hp:56,atk:66,def:52,spa:54,spd:50,spe:54}, catch:140, exp:78, growth:'slow', ability:'icebody',
+    evolve:{ level:36, into:'hyourin' },
+    learn:[[1,'tackle'],[1,'leer'],[5,'dragonbreath'],[9,'icywind'],[13,'harden'],[17,'aurorabeam'],[21,'dragonclaw'],[25,'iceveil'],[29,'dragonpulse']],
+    desc:'こおりの どうくつで うまれる ちいさな りゅう。いきが ふれると しもが はしる。',
+  },
+  hyourin: {
+    id:'hyourin', name:'ヒョウリン', types:['dragon','ice'],
+    base:{hp:88,atk:100,def:82,spa:82,spd:76,spe:74}, catch:80, exp:155, growth:'slow', ability:'icebody',
+    evolve:{ level:58, into:'hyougaryuu' },
+    learn:[[1,'dragonbreath'],[1,'icywind'],[1,'dragonclaw'],[1,'aurorabeam'],[28,'icepunch'],[32,'dragonpulse'],[36,'glaciercrash'],[40,'frozenmirror'],[44,'icebeam'],[48,'dragonrush']],
+    desc:'ひょうがの りゅう。つばさは こおりで できていて、はばたくと ふぶきが まう。',
+  },
+  hyougaryuu: {
+    id:'hyougaryuu', name:'ヒョウガリュウ', types:['dragon','ice'],
+    base:{hp:115,atk:138,def:112,spa:116,spd:104,spe:110}, catch:12, exp:348, growth:'slow', ability:'icebody',
+    from:'hyourin', evoStage:3,
+    learn:[[1,'dragonrush'],[1,'icebeam'],[1,'glaciercrash'],[1,'dragonstorm'],[40,'blizzard'],[46,'absolutezero'],[52,'dragonstorm'],[58,'prismhail'],[64,'wyrmveil'],[72,'dracometeor']],
+    desc:'ひゃっかの こおりを まとった りゅうの おう。その ほえる こえは やまを こおらせる。',
+  },
+
+  /* ==== 3だんしんか 20: ひこう / じめん ==== */
+  tsubakaze: {
+    id:'tsubakaze', name:'ツバカゼ', types:['flying'],
+    base:{hp:50,atk:60,def:46,spa:50,spd:44,spe:72}, catch:150, exp:74, growth:'mediumFast', ability:'keeneye',
+    evolve:{ level:32, into:'sunakaze' },
+    learn:[[1,'peck'],[1,'growl'],[5,'quickattack'],[9,'wingattack'],[13,'sandclaw'],[17,'aerialace'],[21,'bulldoze'],[25,'talonstrike'],[29,'bravebird']],
+    desc:'すなを まいて とぶ ちいさな つばめ。あしあとを かぜで けす。',
+  },
+  sunakaze: {
+    id:'sunakaze', name:'スナカゼ', types:['flying','ground'],
+    base:{hp:78,atk:94,def:70,spa:72,spd:64,spe:104}, catch:85, exp:150, growth:'mediumFast', ability:'intimidate',
+    evolve:{ level:54, into:'arashitaka' },
+    learn:[[1,'wingattack'],[1,'sandclaw'],[1,'aerialace'],[1,'talonstrike'],[26,'bulldoze'],[30,'miragewing'],[34,'earthpower'],[38,'skyclaw'],[42,'bravebird'],[46,'earthpillar'],[50,'tempest']],
+    desc:'さばくの かぜを おこす わし。つばさの ひとふりで すなの かべを つくる。',
+  },
+  arashitaka: {
+    id:'arashitaka', name:'アラシタカ', types:['flying','ground'],
+    base:{hp:108,atk:132,def:96,spa:100,spd:88,spe:132}, catch:14, exp:342, growth:'mediumFast', ability:'intimidate',
+    from:'sunakaze', evoStage:3,
+    learn:[[1,'bravebird'],[1,'earthpower'],[1,'skyfall'],[1,'tempest'],[38,'terraquake'],[44,'skyfall'],[50,'tempest'],[56,'rockfall'],[62,'hurricane'],[70,'skyclaw']],
+    desc:'あらしを よぶ そらの おう。つばさが つくる つむじかぜは やまを けずる。',
+  },
+
+  /* ==== 2だんしんか 13: いわ / でんき ==== */
+  ishiden: {
+    id:'ishiden', name:'イシデン', types:['rock'],
+    base:{hp:56,atk:62,def:72,spa:50,spd:52,spe:38}, catch:150, exp:76, growth:'mediumSlow', ability:'sturdy',
+    evolve:{ level:40, into:'ganrai' },
+    learn:[[1,'tackle'],[1,'harden'],[5,'thundershock'],[9,'rockthrow'],[13,'thunderwave'],[17,'rockpolish'],[21,'spark'],[25,'rockblast'],[29,'thunderbolt']],
+    desc:'いわに でんきが たまった パチモン。さわると びりっと しびれる。',
+  },
+  ganrai: {
+    id:'ganrai', name:'ガンライ', types:['rock','electric'],
+    base:{hp:108,atk:120,def:138,spa:96,spd:98,spe:72}, catch:45, exp:232, growth:'mediumSlow', ability:'lightningrod',
+    from:'ishiden', evoStage:2,
+    learn:[[1,'rockwave'],[1,'thunderbolt'],[1,'stoneedge'],[1,'staticclaw'],[34,'rockpolish'],[40,'thunder'],[46,'earthpillar'],[52,'ioncannon'],[58,'bouldercrash'],[64,'thunderstorm']],
+    desc:'いわの からだに かみなりを ためこむ きょだいな パチモン。その いびきは らいめいの よう。',
+  },
+
+  /* ==== 2だんしんか 14: くさ / はがね ==== */
+  kusabine: {
+    id:'kusabine', name:'クサビ', types:['grass'],
+    base:{hp:54,atk:58,def:58,spa:52,spd:50,spe:48}, catch:150, exp:74, growth:'mediumSlow', ability:'sapsipper',
+    evolve:{ level:40, into:'haganelea' },
+    learn:[[1,'vinewhip'],[1,'harden'],[5,'razorleaf'],[9,'metalclaw'],[13,'leechseed'],[17,'irondefense'],[21,'thornwhip'],[25,'metalspike'],[29,'seedcannon']],
+    desc:'はがねの ように かたい くさ。ふまれるほど つよく そだつ。',
+  },
+  haganelea: {
+    id:'haganelea', name:'ハガネレア', types:['grass','steel'],
+    base:{hp:105,atk:122,def:138,spa:92,spd:98,spe:88}, catch:45, exp:230, growth:'mediumSlow', ability:'sapsipper',
+    from:'kusabine', evoStage:2,
+    learn:[[1,'metalspike'],[1,'razorleaf'],[1,'ironstorm'],[1,'seedcannon'],[34,'irondefense'],[40,'seedcannon'],[46,'flashcannon'],[52,'leafstorm'],[58,'titaniumcrash'],[64,'petalstorm']],
+    desc:'はがねの はを もつ きょだいな くさ。その つるは てつの ように しなる。',
+  },
+
+  /* ==== 2だんしんか 15: こおり / はがね ==== */
+  kooribane: {
+    id:'kooribane', name:'コオリバネ', types:['ice'],
+    base:{hp:52,atk:56,def:62,spa:58,spd:54,spe:44}, catch:150, exp:76, growth:'mediumSlow', ability:'icebody',
+    evolve:{ level:40, into:'hyougane' },
+    learn:[[1,'tackle'],[1,'harden'],[5,'icywind'],[9,'metalclaw'],[13,'iceveil'],[17,'irondefense'],[21,'aurorabeam'],[25,'frostclaw'],[29,'icebeam']],
+    desc:'こおりで できた はねを もつ パチモン。さむい ほど からだが かたくなる。',
+  },
+  hyougane: {
+    id:'hyougane', name:'ヒョウガネ', types:['ice','steel'],
+    base:{hp:106,atk:110,def:140,spa:110,spd:104,spe:76}, catch:45, exp:232, growth:'mediumSlow', ability:'icebody',
+    from:'kooribane', evoStage:2,
+    learn:[[1,'icebeam'],[1,'flashcannon'],[1,'glaciercrash'],[1,'ironstorm'],[34,'irondefense'],[40,'blizzard'],[46,'prismhail'],[52,'railcannon'],[58,'absolutezero'],[64,'titaniumcrash']],
+    desc:'ひょうがの はがねを まとった パチモン。その からだは せんねんの こおりで できている。',
+  },
+
+  /* ==== 2だんしんか 16: かくとう / フェアリー ==== */
+  kobushimaru: {
+    id:'kobushimaru', name:'コブシマル', types:['fighting'],
+    base:{hp:58,atk:68,def:50,spa:40,spd:46,spe:62}, catch:150, exp:75, growth:'mediumFast', ability:'guts',
+    evolve:{ level:40, into:'seikenshi' },
+    learn:[[1,'tackle'],[1,'leer'],[5,'karatechop'],[9,'charm'],[13,'machpunch'],[17,'fairywind'],[21,'brickbreak'],[25,'playrough'],[29,'closecombat']],
+    desc:'ちいさな こぶしの けんし。なかまを まもる ために つよく なろうと している。',
+  },
+  seikenshi: {
+    id:'seikenshi', name:'セイケンシ', types:['fighting','fairy'],
+    base:{hp:108,atk:142,def:100,spa:78,spd:94,spe:118}, catch:42, exp:232, growth:'mediumFast', ability:'guts',
+    from:'kobushimaru', evoStage:2,
+    learn:[[1,'closecombat'],[1,'playrough'],[1,'meteorfist'],[1,'moonblast'],[34,'swordsdance'],[40,'finalblow'],[46,'moonpetal'],[52,'dragonuppercut'],[58,'dazzlinggleam'],[64,'battlecry']],
+    desc:'せいなる こぶしを もつ けんし。その いちげきは 星の ひかりを まとう。',
+  },
+
+  /* ==== 2だんしんか 17: どく / エスパー ==== */
+  dokume: {
+    id:'dokume', name:'ドクメ', types:['poison'],
+    base:{hp:50,atk:42,def:52,spa:64,spd:58,spe:48}, catch:150, exp:74, growth:'mediumSlow', ability:'poisonpoint',
+    evolve:{ level:40, into:'psychodoku' },
+    learn:[[1,'poisonsting'],[1,'confusion'],[5,'acidveil'],[9,'psybeam'],[13,'venoshock'],[17,'toxic'],[21,'hypnosis'],[25,'sludgebomb'],[29,'psychic']],
+    desc:'どくの ひとみを もつ パチモン。みつめられると からだが うごかなく なる。',
+  },
+  psychodoku: {
+    id:'psychodoku', name:'サイコドク', types:['poison','psychic'],
+    base:{hp:104,atk:76,def:98,spa:146,spd:118,spe:104}, catch:43, exp:232, growth:'mediumSlow', ability:'infiltrator',
+    from:'dokume', evoStage:2,
+    learn:[[1,'sludgebomb'],[1,'psychic'],[1,'venomstorm'],[1,'psychowave'],[34,'acidveil'],[40,'plaguewind'],[46,'futuresight'],[52,'sludgewave'],[58,'astralbeam'],[64,'venomstorm']],
+    desc:'どくを エスパーで あやつる パチモン。その ねんりきは あいての いしを とかす。',
+  },
+
+  /* ==== 2だんしんか 18: ゴースト / じめん ==== */
+  tsuchibou: {
+    id:'tsuchibou', name:'ツチボウ', types:['ghost'],
+    base:{hp:56,atk:46,def:58,spa:58,spd:54,spe:44}, catch:150, exp:75, growth:'mediumSlow', ability:'owntempo',
+    evolve:{ level:40, into:'meidou' },
+    learn:[[1,'lick'],[1,'confuseray'],[5,'mudslap'],[9,'shadowclaw'],[13,'bulldoze'],[17,'curse'],[21,'earthpower'],[25,'shadowball'],[29,'earthpillar']],
+    desc:'つちの なかに ねむる ゆうれい。あしおとを たてずに あるき、かげを のばす。',
+  },
+  meidou: {
+    id:'meidou', name:'メイドウ', types:['ghost','ground'],
+    base:{hp:116,atk:94,def:116,spa:126,spd:110,spe:82}, catch:44, exp:232, growth:'mediumSlow', ability:'filter',
+    from:'tsuchibou', evoStage:2,
+    learn:[[1,'shadowball'],[1,'earthpower'],[1,'spiritwave'],[1,'earthpillar'],[34,'curse'],[40,'shadowforce'],[46,'terraquake'],[52,'nightfall'],[58,'earthpillar'],[64,'blackhole']],
+    desc:'つちの したの よみじを さまよう パチモン。その あしもとには つめたい かぜが ふく。',
+  },
+
+  /* ==== 2だんしんか 19: ノーマル / じめん ==== */
+  tsuchimaru: {
+    id:'tsuchimaru', name:'ツチマル', types:['normal'],
+    base:{hp:62,atk:58,def:54,spa:42,spd:48,spe:56}, catch:160, exp:74, growth:'mediumFast', ability:'owntempo',
+    evolve:{ level:40, into:'daichimaru' },
+    learn:[[1,'tackle'],[1,'growl'],[5,'mudslap'],[9,'headbutt'],[13,'bulldoze'],[17,'charm'],[21,'dig'],[25,'bodyslam'],[29,'earthquake']],
+    desc:'つちを ころがって いきる まるい パチモン。なにが おきても マイペース。',
+  },
+  daichimaru: {
+    id:'daichimaru', name:'ダイチマル', types:['normal','ground'],
+    base:{hp:148,atk:128,def:114,spa:66,spd:96,spe:88}, catch:45, exp:230, growth:'mediumFast', ability:'owntempo',
+    from:'tsuchimaru', evoStage:2,
+    learn:[[1,'bodyslam'],[1,'earthquake'],[1,'doubleedge'],[1,'terraquake'],[34,'bulkup'],[40,'crushgrip'],[46,'earthpillar'],[52,'doubleedge'],[58,'finalblow'],[64,'earthquake']],
+    desc:'やまほどの からだを もつ パチモン。ねそべると ちいさな おかが できる。',
+  },
+
+  /* ==== 2だんしんか 20: ドラゴン / あく ==== */
+  kokuryuu: {
+    id:'kokuryuu', name:'コクリュウ', types:['dragon'],
+    base:{hp:58,atk:70,def:56,spa:58,spd:50,spe:60}, catch:140, exp:78, growth:'slow', ability:'moxie',
+    evolve:{ level:42, into:'ankokuryuu' },
+    learn:[[1,'scratch'],[1,'leer'],[5,'dragonbreath'],[9,'bite'],[13,'dragonclaw'],[17,'crunch'],[21,'dragonpulse'],[25,'nightclaw'],[29,'dragonrush']],
+    desc:'やみに まぎれて そだつ こりゅう。ひとみは くろく、よるに なると かがやく。',
+  },
+  ankokuryuu: {
+    id:'ankokuryuu', name:'アンコクリュウ', types:['dragon','dark'],
+    base:{hp:112,atk:138,def:104,spa:120,spd:96,spe:116}, catch:12, exp:348, growth:'slow', ability:'moxie',
+    from:'kokuryuu', evoStage:2,
+    learn:[[1,'dragonclaw'],[1,'crunch'],[1,'dragonpulse'],[1,'nightfall'],[36,'dragondance'],[42,'dragonrush'],[48,'darkpulse'],[54,'dragonstorm'],[60,'blackhole'],[66,'dracometeor']],
+    desc:'やみの りゅう。その うろこは すべての ひかりを すいこみ、よるを まとう。',
+  },
+});
+
 /* 図鑑の ならび順に ついか */
 DEX_ORDER.push(
   'soramame','kazewashi','tenpestral','dokunuma','hedoron','venomirage','kugiru','suchiirun','forgegolem',
@@ -709,7 +1026,12 @@ DEX_ORDER.push(
   'pikami','denkou','lightningmirage','yukimi','koorikage','glacialphantom','mirabae','moufu','illusionmoth',
   'fuwami','fuwamirage','iwami','gansekimirage','tsuchikozou','daichigouzan','shadowinu','yamiookami',
   'dokubane','venomwing','haganehane','steelfeather','kanabou','ghostarmor','ryuuhi','kagenmirage',
-  'kooriuo','icerevia','yumemi','dreamirage','hanami','flowermirage','denji','boltmirage'
+  'kooriuo','icerevia','yumemi','dreamirage','hanami','flowermirage','denji','boltmirage',
+  'bibiri','denkisou','raikouju','kajiba','kouba','haganeou','tsuchimomo','sabakuri','daichihime',
+  'dokukiba','dokuhagane','venomgear','yomibito','kurayami','yominoou','denkimushi','jiraibachi','raijinmoth',
+  'kooriryuu','hyourin','hyougaryuu','tsubakaze','sunakaze','arashitaka','ishiden','ganrai','kusabine',
+  'haganelea','kooribane','hyougane','kobushimaru','seikenshi','dokume','psychodoku','tsuchibou','meidou',
+  'tsuchimaru','daichimaru','kokuryuu','ankokuryuu'
 );
 
 /* しんかごも 図鑑に のるよう、DEX_ORDER に もれが ないか かくにん */
@@ -719,68 +1041,57 @@ for (const id of Object.keys(SPECIES)) {
 
 /* ---------- 幻影諸島の ゾーン ---------- */
 Object.assign(ENCOUNTERS, {
+  /* 草むらは「新規種の しんか前」だけ。
+     しんか後や 既存種は ここには 出さない。 */
   mirageport: {
     name:'ミラージュ港', level:[100,106],
-    table:{ soramame:6, dokunuma:6, kugiru:5, kobushi:5, hitodama:4, uroko:4, mizushizuku:5, fuwami:4, kooriuo:4, denji:4,
-      monsoon:2, kairyuu:2, torrentking:1, dawnwing:1 },
+    table:{ soramame:10, mizushizuku:10, kooriuo:8, tsubakaze:8, kooribane:6, fuwami:6 },
   },
   prismfields: {
     name:'プリズム草原', level:[104,110],
-    table:{ soramame:12, mizushizuku:10, himebi:8, wakagusa:10, pikami:8, yumemi:8, hanami:8, fuwami:6,
-      dokunuma:6, kugiru:6, kobushi:6, hitodama:6, uroko:6, monsoon:3, dawnwing:2 },
+    table:{ bibiri:10, wakagusa:10, soramame:9, himebi:8, pikami:8, hanami:8, mirabae:7, tsuchimomo:7 },
   },
   glassbay: {
     name:'ガラスの入り江', level:[108,114],
-    table:{ soramame:10, kazewashi:8, mizushizuku:8, purizumo:5, kooriuo:8, denkou:5, dokubane:6, fuwami:6,
-      pikami:6, monsoon:3, deeptide:3, kairyuu:2, dawnwing:2 },
+    table:{ mizushizuku:12, tsubakaze:10, kooriuo:9, kooribane:8, uroko:7, yumemi:6, soramame:5 },
   },
   venomwood: {
     name:'ベノム霧林', level:[112,118],
-    table:{ dokunuma:10, hedoron:8, mirabae:8, moufu:5, dokubane:8, kugiru:6, iwami:6, wakagusa:6,
-      toxifrog:4, venomtoad:3, sporecap:3, kairyuu:2, monsoon:2 },
+    table:{ dokunuma:12, mirabae:10, dokukiba:9, dokume:8, dokubane:8, kusabine:7 },
   },
   starfall: {
     name:'星降りの丘', level:[116,122],
-    table:{ pikami:8, denkou:8, yumemi:8, mizushizuku:6, purizumo:4, himebi:6, fuwami:6, uroko:6,
-      kairyuu:3, mindra:3, dawnwing:3, thunderstorm:2 },
+    table:{ pikami:10, yumemi:9, bibiri:9, denji:8, denkimushi:8, soramame:6 },
   },
   ironworks: {
     name:'錆鉄の工場', level:[120,126],
-    table:{ kugiru:10, suchiirun:8, denji:8, haganehane:8, kanabou:5, iwami:6, dokunuma:6, tsuchikozou:6,
-      steellix:3, ironwyrm:3, giagia:3, roboton:2, tetsuo:2 },
+    table:{ kugiru:10, haganehane:9, ishiden:9, denji:8, kusabine:8, dokukiba:7, kajiba:7 },
   },
   voidmarsh: {
     name:'虚ろの湿原', level:[124,130],
-    table:{ hitodama:10, kagerou:6, yukimi:8, mirabae:6, moufu:5, kanabou:6, dokunuma:6, koorikage:4,
-      ghosu:3, phantasm:3, zashikiwarashi:2, kuragen:2 },
+    table:{ hitodama:10, yukimi:9, tsuchibou:8, dokume:8, kanabou:7, kooribane:7, dokunuma:6 },
   },
   colossus: {
     name:'闘技の巨蛋', level:[128,134],
-    table:{ kobushi:10, kakugou:7, tsuchikozou:8, shadowinu:8, iwami:6, kugiru:6, daichigouzan:2, brawly:4,
-      championfist:3 },
+    table:{ kobushi:10, tsuchikozou:9, kobushimaru:9, shadowinu:8, iwami:7, tsuchimaru:7 },
   },
   phantomcity: {
     name:'幻影の都', level:[133,139],
-    table:{ hitodama:8, kagerou:7, phantomirage:2, kanabou:7, ghostarmor:2, yumemi:6, dreamirage:1, koorikage:6,
-      genga:3, phantasm:3, kagebou:3, zashikiwarashi:2, nocturne:2 },
-  },
-  dragonpeak: {
-    name:'竜骨の霊峰', level:[144,150],
-    table:{ uroko:8, rindra:7, miragedragon:2, ryuuhi:7, kagenmirage:2, kazewashi:6, tenpestral:1, haganehane:5,
-      kairyuu:3, ryuujin:2, ironwyrm:2, kodora:3, monsoonprime:1 },
+    table:{ hitodama:10, yomibito:9, kanabou:8, tsuchibou:8, yumemi:7, dokume:7 },
   },
   mirrorlake: {
     name:'鏡の湖', level:[138,144],
-    table:{ mizushizuku:8, purizumo:7, prismlevia:1, kooriuo:8, icerevia:2, yukimi:7, koorikage:3, yumemi:6,
-      kuragen:3, deeptide:3, abysseaegis:2, glissadee:2, kairyuu:2 },
+    table:{ mizushizuku:10, kooriuo:10, kooribane:9, yukimi:8, yumemi:7, kooriryuu:5 },
+  },
+  dragonpeak: {
+    name:'竜骨の霊峰', level:[144,150],
+    table:{ uroko:9, kooriryuu:9, kokuryuu:9, tsubakaze:8, ryuuhi:7, kooribane:5 },
   },
   elitegate: {
     name:'四天王の門', level:[152,160],
-    table:{ rindra:5, kagenmirage:2, daichigouzan:3, yamiookami:3, ghostarmor:2, steelfeather:3,
-      venomwing:3, icerevia:2, dreamirage:2, flowermirage:2, boltmirage:2, tenpestral:1, miragedragon:1,
-      phantomirage:1, prismlevia:1 },
+    table:{ kokuryuu:10, kooriryuu:10, tsubakaze:8, kobushimaru:8, ishiden:8, yomibito:7, tsuchibou:7 },
   },
-  elitehall: { name:'四天王の間', level:[180,180], table:{ miragedragon:1 } },
+  elitehall: { name:'四天王の間', level:[180,180], table:{ kokuryuu:1 } },
 });
 
 /* タイプミスした キーを けす */

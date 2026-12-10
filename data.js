@@ -2765,6 +2765,22 @@ const ITEMS = {
   fullheal:    { name:'なんでもなおし', price:600, kind:'status', cure:'all', shop:true, desc:'すべての じょうたいを なおす。' },
   revive:      { name:'げんきのかけら', price:1500, kind:'revive', ratio:0.5, shop:true, desc:'ひんしの パチモンを HP はんぶんで ふっかつさせる。' },
   maxrevive:   { name:'げんきのかたまり', price:4000, kind:'revive', ratio:1, shop:true, desc:'ひんしの パチモンを HP まんたんで ふっかつさせる。' },
+  /* けいじゅけんアメ (6だんかい)
+     下位3種は パチモン島 (Lv1〜100)、上位3種は 幻影諸島 (Lv100〜200) 向け。
+     上位ほど 高いが 多くの けいけんちを あたえる。
+     バッジ数と パーティの さいだいレベルで かいものを せいげんする。 */
+  keijuken1:   { name:'けいじゅけんアメ・小', price:250, kind:'exp', exp:1200, req:{ badges:1 }, shop:true,
+                 desc:'けいけんち 1200。まだ ひよっこでも つかえる ちいさな アメ。' },
+  keijuken2:   { name:'けいじゅけんアメ・中', price:1200, kind:'exp', exp:6000, req:{ badges:3 }, shop:true,
+                 desc:'けいけんち 6000。ジムを 3つ こえた トレーナー向け。' },
+  keijuken3:   { name:'けいじゅけんアメ・大', price:4500, kind:'exp', exp:24000, req:{ badges:5 }, shop:true,
+                 desc:'けいけんち 24000。パチモン島の しゅうばんに おすすめ。' },
+  keijuken4:   { name:'けいじゅけんアメ・特', price:18000, kind:'exp', exp:100000, req:{ badges:6, level:95 }, shop:true,
+                 desc:'けいけんち 100000。幻影諸島の たびだちに。バッジ6こ・Lv95以上で かえる。' },
+  keijuken5:   { name:'けいじゅけんアメ・極', price:48000, kind:'exp', exp:280000, req:{ badges:8, level:115 }, shop:true,
+                 desc:'けいけんち 280000。幻影諸島の 中盤むけ。バッジ8こ・Lv115以上で かえる。' },
+  keijuken6:   { name:'けいじゅけんアメ・天', price:120000, kind:'exp', exp:700000, req:{ badges:10, level:135 }, shop:true,
+                 desc:'けいけんち 700000。四天王に いどむ さいごの ひとつ。バッジ10こ・Lv135以上で かえる。' },
   /* バトルよう */
   xattack:     { name:'プラスパワー', price:500, kind:'battle', stat:'atk', stages:1, shop:true, desc:'せんとうちゅう こうげきを 1だんかい あげる。' },
   xdefense:    { name:'ディフェンダー', price:550, kind:'battle', stat:'def', stages:1, shop:true, desc:'せんとうちゅう ぼうぎょを 1だんかい あげる。' },

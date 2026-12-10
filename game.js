@@ -4571,9 +4571,9 @@ function renderMenuTab(tab) {
       </div>
       <div class="guide-clear">
         <b>クリア条件</b>
-        <span>6つの ジムバッジを あつめて、チャンピオンロードの ライバル パチローを たおす。</span>
-        <small>めやす: クリア時 レベル100前後 / バッジ順は いわ → しずく → しんりょく → ほのお → いなずま → こおり。<br>
-        パチローは みちの とちゅうでも 2回 いどんでくる。バッジを ふやすたびに、つよさを たしかめよう。<br>
+        <span>12この ジムバッジを あつめ、四天王 4人を れんぞくで たおして ミラージュマスターに なる。</span>
+        <small>西の 島: 6バッジ → チャンピオンロードの パチロー（Lv100）→ みなと町の フェリーで 幻影諸島へ。<br>
+        幻影諸島: 6バッジ → 四天王の門。四天王は 全員 Lv180 で、回復・離脱なしの 4人 れんぞく。<br>
         <b>レベルに 上限は ない。</b> 納得が いくまで そだててから いどもう。</small>
       </div>
       ${G.flags.trainer_rival ? `<div class="guide-clear secret-guide-record">
@@ -4766,6 +4766,7 @@ const BAG_GROUPS = [
   ['heal', 'かいふく', '🧪'],
   ['status', 'じょうたい', '💊'],
   ['revive', 'ふっかつ', '✨'],
+  ['exp', 'けいじゅけん', '🍬'],
   ['battle', 'バトル', '⚔'],
   ['held', 'もちもの', '🎒'],
   ['key', 'たいせつ', '🔑'],
@@ -4774,6 +4775,46 @@ function curesFor(it) {
   if (it.cure === 'all') return ['psn', 'tox', 'par', 'slp', 'brn', 'frz'];
   if (it.cure === 'psn') return ['psn', 'tox'];
   return it.cure ? [it.cure] : [];
+}
+function partyMaxLevel() {
+  return G.party.reduce((mx, m) => Math.max(mx, Number(m && m.level) || 1), 0);
+}
+/* ショップの かいもの じょうけん。空文字なら かえる。 */
+function shopLockReason(id) {
+  const it = ITEMS[id];
+  const req = it && it.req;
+  if (!req) return '';
+  const miss = [];
+  if (req.badges && G.badges.length < req.badges) miss.push(`バッジ${req.badges}こ`);
+  if (req.level && partyMaxLevel() < req.level) miss.push(`パチモンLv${req.level}以上`);
+  return miss.length ? miss.join('・') : '';
+}
+/* バッグの けいじゅけんアメ。バトル外で あんぜんに
+   レベルアップ・わざ習得・しんかを おこなう。 */
+async function useExpCandy(id, mon) {
+  const it = ITEMS[id];
+  if (!it || it.kind !== 'exp' || !mon) return { ok: false, msg: '…' };
+  const before = mon.level;
+  mon.exp += it.exp || 0;
+  if (typeof levelUpLoop === 'function') {
+    await levelUpLoop(mon);
+  } else {
+    /* battle.js が まだ ない ときの 簡易フォールバック */
+    let guard = 0;
+    while (guard++ < 500) {
+      const need = expToNext(mon.level, SPECIES[mon.species].growth);
+      if (mon.exp < need) break;
+      mon.exp -= need;
+      mon.level++;
+      recalcStats(mon);
+    }
+  }
+  const gained = mon.level - before;
+  return {
+    ok: true,
+    msg: `${monName(mon)} は ${it.name}で ${it.exp} EXP を えた！` +
+      (gained > 0 ? ` Lv${before} → Lv${mon.level}！` : ''),
+  };
 }
 function applyItemToMon(id, mon) {
   const it = ITEMS[id];
@@ -4841,7 +4882,7 @@ function renderBagHTML() {
     (id, it, kind) => it.kind === kind && (G.items[id] || 0) > 0,
     (id, it, kind, icon) => {
       let action;
-      if (kind === 'heal' || kind === 'status' || kind === 'revive') {
+      if (kind === 'heal' || kind === 'status' || kind === 'revive' || kind === 'exp') {
         action = `<button class="btn btn-green" data-use="${id}">つかう</button>`;
       } else if (kind === 'held') {
         action = `<button class="btn btn-blue" data-hold="${id}">もたせる</button>`;
@@ -4864,10 +4905,11 @@ function bindBag(body, rerender) {
     const idx = await pickParty({ title: `${ITEMS[id].name}を だれに つかう？`, aliveOnly: false, cancelable: true });
     if (idx == null) return;
     const m = G.party[idx];
-    const res = applyItemToMon(id, m);
+    const isExp = ITEMS[id] && ITEMS[id].kind === 'exp';
+    const res = isExp ? await useExpCandy(id, m) : applyItemToMon(id, m);
     if (!res.ok) { toast(res.msg); Sfx.pop(); return; }
     G.items[id]--;
-    Sfx.heal();
+    if (isExp) Sfx.levelup(); else Sfx.heal();
     toast(res.msg);
     rerender();
     syncHUD();
@@ -4962,8 +5004,16 @@ function pickParty({ title = 'パチモンを えらぶ', aliveOnly = false, mus
 function openShop() {
   const groups = itemGroupsHTML(
     (id, it, kind) => !!it.shop && it.kind === kind,
-    (id, it, kind, icon) => itemRowHTML(icon, it, `${it.price}パチ`,
-      `<button class="btn btn-yellow" data-buy="${id}">かう</button>`)
+    (id, it, kind, icon) => {
+      const lock = shopLockReason(id);
+      const price = lock
+        ? `${it.price}パチ<small style="display:block;font-size:10px;color:#e8a0a0;line-height:1.3">${lock}</small>`
+        : `${it.price}パチ`;
+      const action = lock
+        ? `<button class="btn" disabled title="${lock}で かいもの できる">🔒</button>`
+        : `<button class="btn btn-yellow" data-buy="${id}">かう</button>`;
+      return itemRowHTML(icon, it, price, action);
+    }
   );
   openModal('パチマート', `<div class="shop-money">しょじきん: ${G.money}パチ</div>${groups}`);
   $('#modal-body').querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => {
@@ -4975,6 +5025,8 @@ function openShop() {
 function openShopQuantity(id) {
   const it = ITEMS[id];
   if (!it) return;
+  const lock = shopLockReason(id);
+  if (lock) { toast(`${lock} でないと かいもの できない！`); Sfx.pop(); return; }
   const max = Math.max(0, Math.min(99, Math.floor(G.money / it.price)));
   if (max <= 0) { toast('パチコインが たりない！'); Sfx.pop(); return; }
   let qty = 1;
