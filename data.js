@@ -157,7 +157,7 @@ const MOVES = {
   ember:       { name:'ひのこ', type:'fire', cat:'spec', power:40, acc:100, pp:25, secondary:{ chance:0.1, status:'brn' } },
   flamethrower:{ name:'かえんほうしゃ', type:'fire', cat:'spec', power:90, acc:100, pp:15, secondary:{ chance:0.1, status:'brn' } },
   fireblast:   { name:'だいもんじ', type:'fire', cat:'spec', power:110, acc:85, pp:5, secondary:{ chance:0.1, status:'brn' } },
-  firepunch:   { name:'ほのおのパンチ', type:'fire', cat:'phys', power:75, acc:100, pp:15, contact:true, secondary:{ chance:0.1, status:'brn' } },
+  firepunch:   { name:'ほのおのパンチ', type:'fire', cat:'phys', power:75, acc:100, pp:15, contact:true, punch:true, secondary:{ chance:0.1, status:'brn' } },
   willowisp:   { name:'おにび', type:'fire', cat:'status', power:0, acc:85, pp:15, effect:{ kind:'status', status:'brn' } },
   sunnyday:    { name:'にほんばれ', type:'fire', cat:'status', power:0, acc:null, pp:5, effect:{ kind:'weather', weather:'sun', turns:5 } },
   flareblitz:  { name:'フレアドライブ', type:'fire', cat:'phys', power:120, acc:100, pp:15, contact:true, recoil:1/3, secondary:{ chance:0.1, status:'brn' } },
@@ -194,21 +194,21 @@ const MOVES = {
   spark:       { name:'スパーク', type:'electric', cat:'phys', power:65, acc:100, pp:20, contact:true, secondary:{ chance:0.3, status:'par' } },
   wildcharge:  { name:'ワイルドボルト', type:'electric', cat:'phys', power:90, acc:100, pp:15, contact:true, recoil:1/4 },
   chargebeam:  { name:'チャージビーム', type:'electric', cat:'spec', power:50, acc:90, pp:10, selfChance:{ chance:0.7, stat:'spa', stages:1 } },
-  thunderpunch:{ name:'かみなりパンチ', type:'electric', cat:'phys', power:75, acc:100, pp:15, contact:true, secondary:{ chance:0.1, status:'par' } },
+  thunderpunch:{ name:'かみなりパンチ', type:'electric', cat:'phys', power:75, acc:100, pp:15, contact:true, punch:true, secondary:{ chance:0.1, status:'par' } },
 
   /* こおり */
   icebeam:     { name:'れいとうビーム', type:'ice', cat:'spec', power:90, acc:100, pp:10, secondary:{ chance:0.1, status:'frz' } },
   blizzard:    { name:'ふぶき', type:'ice', cat:'spec', power:110, acc:70, pp:5, secondary:{ chance:0.1, status:'frz' } },
   icywind:     { name:'こごえるかぜ', type:'ice', cat:'spec', power:55, acc:95, pp:15, secondary:{ chance:1, stat:'spe', stages:-1 } },
-  icepunch:    { name:'れいとうパンチ', type:'ice', cat:'phys', power:75, acc:100, pp:15, contact:true, secondary:{ chance:0.1, status:'frz' } },
+  icepunch:    { name:'れいとうパンチ', type:'ice', cat:'phys', power:75, acc:100, pp:15, contact:true, punch:true, secondary:{ chance:0.1, status:'frz' } },
   hail:        { name:'あられ', type:'ice', cat:'status', power:0, acc:null, pp:10, effect:{ kind:'weather', weather:'hail', turns:5 } },
   aurorabeam:  { name:'オーロラビーム', type:'ice', cat:'spec', power:65, acc:100, pp:20, secondary:{ chance:0.1, stat:'atk', stages:-1 } },
 
   /* かくとう */
-  karatechop:  { name:'からてチョップ', type:'fighting', cat:'phys', power:50, acc:100, pp:25, contact:true, critBonus:1 },
-  brickbreak:  { name:'かわらわり', type:'fighting', cat:'phys', power:75, acc:100, pp:15, contact:true, breaksScreens:true },
-  closecombat: { name:'インファイト', type:'fighting', cat:'phys', power:120, acc:100, pp:5, contact:true, selfAfter:{ stat:'def', stages:-1 }, selfAfter2:{ stat:'spd', stages:-1 } },
-  machpunch:   { name:'マッハパンチ', type:'fighting', cat:'phys', power:40, acc:100, pp:30, priority:1, contact:true },
+  karatechop:  { name:'からてチョップ', type:'fighting', cat:'phys', power:50, acc:100, pp:25, contact:true, punch:true, critBonus:1 },
+  brickbreak:  { name:'かわらわり', type:'fighting', cat:'phys', power:75, acc:100, pp:15, contact:true, punch:true, breaksScreens:true },
+  closecombat: { name:'インファイト', type:'fighting', cat:'phys', power:120, acc:100, pp:5, contact:true, punch:true, selfAfter:{ stat:'def', stages:-1 }, selfAfter2:{ stat:'spd', stages:-1 } },
+  machpunch:   { name:'マッハパンチ', type:'fighting', cat:'phys', power:40, acc:100, pp:30, priority:1, contact:true, punch:true },
   bulkup:      { name:'ビルドアップ', type:'fighting', cat:'status', power:0, acc:null, pp:20, effect:{ kind:'stat2', target:'self', stats:[['atk',1],['def',1]] } },
   seismictoss: { name:'ちきゅうなげ', type:'fighting', cat:'phys', power:1, acc:100, pp:20, fixed:'level', contact:true },
 
@@ -218,7 +218,7 @@ const MOVES = {
   sludgebomb:  { name:'ヘドロばくだん', type:'poison', cat:'spec', power:90, acc:100, pp:10, secondary:{ chance:0.3, status:'psn' } },
   acidarmor:   { name:'とける', type:'poison', cat:'status', power:0, acc:null, pp:20, effect:{ kind:'stat', target:'self', stat:'def', stages:2 } },
   venoshock:   { name:'ベノムショック', type:'poison', cat:'spec', power:65, acc:100, pp:10, doubleIfStatus:true },
-  poisonjab:   { name:'どくづき', type:'poison', cat:'phys', power:80, acc:100, pp:20, contact:true, secondary:{ chance:0.3, status:'psn' } },
+  poisonjab:   { name:'どくづき', type:'poison', cat:'phys', power:80, acc:100, pp:20, contact:true, punch:true, secondary:{ chance:0.3, status:'psn' } },
 
   /* じめん */
   mudslap:     { name:'どろかけ', type:'ground', cat:'spec', power:20, acc:100, pp:10, secondary:{ chance:1, stat:'acc', stages:-1 } },
@@ -247,7 +247,7 @@ const MOVES = {
   storedpower: { name:'アシストパワー', type:'psychic', cat:'spec', power:20, acc:100, pp:10, storedPower:true },
 
   /* むし */
-  bugbite:     { name:'むしくい', type:'bug', cat:'phys', power:60, acc:100, pp:20, contact:true },
+  bugbite:     { name:'むしくい', type:'bug', cat:'phys', power:60, acc:100, pp:20, contact:true, bite:true },
   xscissor:    { name:'シザークロス', type:'bug', cat:'phys', power:80, acc:100, pp:15, contact:true },
   bugbuzz:     { name:'むしのさざめき', type:'bug', cat:'spec', power:90, acc:100, pp:10, secondary:{ chance:0.1, stat:'spd', stages:-1 } },
   megadrain:   { name:'メガドレイン', type:'bug', cat:'spec', power:40, acc:100, pp:15, drain:0.5 },
@@ -280,8 +280,8 @@ const MOVES = {
   dragonrush:  { name:'ドラゴンダイブ', type:'dragon', cat:'phys', power:100, acc:75, pp:10, contact:true, secondary:{ chance:0.2, flinch:true } },
 
   /* あく */
-  bite:        { name:'かみつく', type:'dark', cat:'phys', power:60, acc:100, pp:25, contact:true, secondary:{ chance:0.3, flinch:true } },
-  crunch:      { name:'かみくだく', type:'dark', cat:'phys', power:80, acc:100, pp:15, contact:true, secondary:{ chance:0.2, stat:'def', stages:-1 } },
+  bite:        { name:'かみつく', type:'dark', cat:'phys', power:60, acc:100, pp:25, contact:true, bite:true, secondary:{ chance:0.3, flinch:true } },
+  crunch:      { name:'かみくだく', type:'dark', cat:'phys', power:80, acc:100, pp:15, contact:true, bite:true, secondary:{ chance:0.2, stat:'def', stages:-1 } },
   darkpulse:   { name:'あくのはどう', type:'dark', cat:'spec', power:80, acc:100, pp:15, secondary:{ chance:0.2, flinch:true } },
   nastyplot:   { name:'わるだくみ', type:'dark', cat:'status', power:0, acc:null, pp:20, effect:{ kind:'stat', target:'self', stat:'spa', stages:2 } },
   suckerpunch: { name:'ふいうち', type:'dark', cat:'phys', power:70, acc:100, pp:5, priority:1, contact:true },
@@ -293,8 +293,8 @@ const MOVES = {
   irontail:    { name:'アイアンテール', type:'steel', cat:'phys', power:100, acc:75, pp:15, contact:true, secondary:{ chance:0.3, stat:'def', stages:-1 } },
   flashcannon: { name:'ラスターカノン', type:'steel', cat:'spec', power:80, acc:100, pp:10, secondary:{ chance:0.1, stat:'spa', stages:-1 } },
   irondefense: { name:'てっぺき', type:'steel', cat:'status', power:0, acc:null, pp:15, effect:{ kind:'stat', target:'self', stat:'def', stages:2 } },
-  bulletpunch: { name:'バレットパンチ', type:'steel', cat:'phys', power:40, acc:100, pp:30, priority:1, contact:true },
-  meteormash:  { name:'コメットパンチ', type:'steel', cat:'phys', power:90, acc:90, pp:10, contact:true, selfChance:{ chance:0.2, stat:'atk', stages:1 } },
+  bulletpunch: { name:'バレットパンチ', type:'steel', cat:'phys', power:40, acc:100, pp:30, priority:1, contact:true, punch:true },
+  meteormash:  { name:'コメットパンチ', type:'steel', cat:'phys', power:90, acc:90, pp:10, contact:true, punch:true, selfChance:{ chance:0.2, stat:'atk', stages:1 } },
 
   /* フェアリー */
   fairywind:   { name:'ようせいのかぜ', type:'fairy', cat:'spec', power:40, acc:100, pp:30 },

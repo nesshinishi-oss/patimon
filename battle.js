@@ -1245,9 +1245,8 @@ function calcDamage(atkMon, defMon, move, opts = {}) {
   /* すてみ: はんどうの ある わざの いりょく 1.2ばい */
   if (atkMon.ability === 'reckless' && move.recoil && power > 0) power = Math.floor(power * 1.2);
   /* てつのこぶし / がんじょうあご / かたいツメ */
-  const mvName = move.name || '';
-  if (atkMon.ability === 'ironfist' && /パンチ/.test(mvName) && power > 0) power = Math.floor(power * 1.2);
-  if (atkMon.ability === 'strongjaw' && /(かみ|キバ|ファング)/.test(mvName) && power > 0) power = Math.floor(power * 1.5);
+  if (atkMon.ability === 'ironfist' && move.punch && power > 0) power = Math.floor(power * 1.2);
+  if (atkMon.ability === 'strongjaw' && move.bite && power > 0) power = Math.floor(power * 1.5);
   if (atkMon.ability === 'toughclaws' && move.contact && power > 0) power = Math.floor(power * 1.3);
 
   let dmg = Math.floor(Math.floor(2 * atkMon.level / 5 + 2) * power * A / Math.max(1, D) / 50) + 2;
