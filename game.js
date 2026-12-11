@@ -53,6 +53,15 @@ const LEVEL_GROWTH_EXP = 1.3;
 const LEVEL_GROWTH_REF = 50;
 /* のうりょく計算式の バージョン。セーブの HP わりあいを ひきつぐのに つかう。 */
 const STAT_FORMULA_VERSION = 2;
+/* 種族値を +15 した 幻影諸島の 最終進化。
+   旧セーブの HP わりあいを もとの 種族値で 計算するために つかう。 */
+const LEGACY_STAT_BUFF = 15;
+const BUFFED_FINAL_SPECIES = new Set([
+  'tenpestral', 'venomirage', 'forgegolem', 'saikyouzan', 'phantomirage', 'miragedragon',
+  'prismlevia', 'miragequeen', "gen'eiju", 'lightningmirage', 'glacialphantom', 'illusionmoth',
+  'fuwamirage', 'gansekimirage', 'daichigouzan', 'yamiookami', 'venomwing', 'steelfeather',
+  'ghostarmor', 'kagenmirage', 'icerevia', 'dreamirage', 'flowermirage', 'boltmirage',
+]);
 const STAT_LABELS = {
   hp:'HP', atk:'こうげき', def:'ぼうぎょ', spa:'とくこう', spd:'とくぼう', spe:'すばやさ',
   acc:'めいちゅう', eva:'かいひ',
@@ -365,9 +374,10 @@ function statAt(base, level, isHp, iv = 31, ev = 0, nature = 'hardy', key = 'atk
    そのまま たもつために つかう。 */
 function legacyMaxHp(mon) {
   const b = SPECIES[mon.species].base;
+  const hpBase = b.hp - (BUFFED_FINAL_SPECIES.has(mon.species) ? LEGACY_STAT_BUFF : 0);
   const iv = (mon.iv && mon.iv.hp) || 0;
   const ev = (mon.ev && mon.ev.hp) || 0;
-  const core = Math.floor((b.hp * 2 + iv + Math.floor(ev / EV_STAT_DIVISOR)) * mon.level / 100);
+  const core = Math.floor((hpBase * 2 + iv + Math.floor(ev / EV_STAT_DIVISOR)) * mon.level / 100);
   return Math.max(1, core + mon.level + 10);
 }
 function recalcStats(mon) {
