@@ -45,6 +45,14 @@ const EV_MAX_TOTAL = 6000;
 /* 本家は ev/4。パチモンでは 努力値の 上限を 大きく するかわりに、
    能力への 反映を ev/8 に おさえている。 */
 const EV_STAT_DIVISOR = 8;
+/* レベルが つよいほど のうりょくが 大きく のびる ようにする。
+   1.0 = これまでどおり レベルに 比例。
+   値を 大きくするほど、レベル差が つよさに 大きく ひびく。
+   LEVEL_GROWTH_REF の レベルでは これまでと 同じ つよさ。 */
+const LEVEL_GROWTH_EXP = 1.3;
+const LEVEL_GROWTH_REF = 50;
+/* のうりょく計算式の バージョン。セーブの HP わりあいを ひきつぐのに つかう。 */
+const STAT_FORMULA_VERSION = 2;
 const STAT_LABELS = {
   hp:'HP', atk:'こうげき', def:'ぼうぎょ', spa:'とくこう', spd:'とくぼう', spe:'すばやさ',
   acc:'めいちゅう', eva:'かいひ',
@@ -342,10 +350,25 @@ function defaultItems() {
 }
 
 /* ---------------- パチモン生成 ---------------- */
+/* レベルに 応じた のうりょくの 伸び。LEVEL_GROWTH_REF で 1.0 倍。 */
+function levelGrowth(level) {
+  const lv = Math.max(1, Number(level) || 1);
+  return Math.pow(lv / LEVEL_GROWTH_REF, LEVEL_GROWTH_EXP) * (LEVEL_GROWTH_REF / 100);
+}
 function statAt(base, level, isHp, iv = 31, ev = 0, nature = 'hardy', key = 'atk') {
-  const core = Math.floor((base * 2 + iv + Math.floor(ev / EV_STAT_DIVISOR)) * level / 100);
-  if (isHp) return Math.max(1, core + level + 10);
+  const lv = Math.max(1, Number(level) || 1);
+  const core = Math.floor((base * 2 + iv + Math.floor(ev / EV_STAT_DIVISOR)) * levelGrowth(lv));
+  if (isHp) return Math.max(1, core + lv + 10);
   return Math.max(1, Math.floor((core + 5) * natureMul(nature, key)));
+}
+/* STAT_FORMULA_VERSION 1 の HP さいだい値。旧セーブの HP わりあいを
+   そのまま たもつために つかう。 */
+function legacyMaxHp(mon) {
+  const b = SPECIES[mon.species].base;
+  const iv = (mon.iv && mon.iv.hp) || 0;
+  const ev = (mon.ev && mon.ev.hp) || 0;
+  const core = Math.floor((b.hp * 2 + iv + Math.floor(ev / EV_STAT_DIVISOR)) * mon.level / 100);
+  return Math.max(1, core + mon.level + 10);
 }
 function recalcStats(mon) {
   const b = SPECIES[mon.species].base;
@@ -401,7 +424,7 @@ function monData(m) {
     hasLed: !!m.hasLed,
   };
 }
-function hydrateMon(d) {
+function hydrateMon(d, migrateHp = false) {
   const m = makeMon(d.species, d.level, {
     nature: d.nature,
     ability: d.ability,
@@ -416,7 +439,13 @@ function hydrateMon(d) {
   if (!m.moves.length) m.moves = defaultMoves(d.species, d.level);
   m.status = d.status || null;
   m.sleepTurns = d.sleepTurns || 0;
-  m.hp = clamp(d.hp == null ? m.maxHp : d.hp, 0, m.maxHp);
+  if (migrateHp && Number.isFinite(Number(d.hp))) {
+    /* のうりょく式が かわっても HP の わりあいを キープする */
+    const oldMax = legacyMaxHp(m);
+    m.hp = clamp(Math.round(Number(d.hp) * m.maxHp / oldMax), 0, m.maxHp);
+  } else {
+    m.hp = clamp(d.hp == null ? m.maxHp : d.hp, 0, m.maxHp);
+  }
   return m;
 }
 function activeMon() { return G.party[0]; }
@@ -5514,6 +5543,7 @@ function saveGame(silent = false, slot = activeSlot) {
   const savingParty = secretRun && secretRun.active ? secretRun.originalParty : G.party;
   const data = {
     v: 1,
+    balance: STAT_FORMULA_VERSION,
     mapScale: MAP_SCALE,
     savedAt: Date.now(),
     player: { x: player.tx, y: player.ty, dir: player.dir },
@@ -5539,8 +5569,9 @@ function loadGame(slot = activeSlot) {
   const data = readSlot(slot);
   if (!data) return false;
   secretRun = null;
-  G.party = (data.party || []).filter(d => d && SPECIES[d.species]).map(hydrateMon);
-  G.box = (data.box || []).filter(d => d && SPECIES[d.species]).map(hydrateMon);
+  const migrateHp = !(Number(data.balance) >= STAT_FORMULA_VERSION);
+  G.party = (data.party || []).filter(d => d && SPECIES[d.species]).map(d => hydrateMon(d, migrateHp));
+  G.box = (data.box || []).filter(d => d && SPECIES[d.species]).map(d => hydrateMon(d, migrateHp));
   G.items = Object.assign(defaultItems(), data.items || {});
   G.money = Number.isFinite(Number(data.money)) ? Math.max(0, Math.floor(Number(data.money))) : 300;
   G.dex.seen = new Set((data.seen || []).filter(id => SPECIES[id]));
