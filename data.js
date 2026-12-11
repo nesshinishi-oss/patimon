@@ -2666,7 +2666,7 @@ const TRAINERS = {
   gymleader: {
     name:'ジムリーダー ガンゴロウ',
     color:'#b09a4f',
-    team:[['goroon',24],['boulderon',25],['goroongar',27]],
+    team:[['iwagoroud',24],['boulderon',25],['goroongar',27]],
     reward:2600,
     badge:'rock',
     pre:'よくきたな。この ガレキ山脈を まもる いわの ジムリーダー、ガンゴロウだ。おれの いわを くだけるか、やってみろ！',
@@ -2676,7 +2676,7 @@ const TRAINERS = {
   gymleader2: {
     name:'ジムリーダー ウズミ',
     color:'#4a90e2',
-    team:[['yadoreos',33],['kameel',34],['mizugamikami',35]],
+    team:[['yadoreos',33],['clawdius',34],['mizugamikami',35]],
     reward:4200,
     badge:'cascade',
     pre:'みなと町へ ようこそ。しずくの ジムリーダー、ウズミだ。うみの うねりに のれるかしら？',
@@ -2706,7 +2706,7 @@ const TRAINERS = {
   gymleader5: {
     name:'ジムリーダー ライデン',
     color:'#e8c12c',
-    team:[['voltcat',60],['raichun',62],['kaminarinbou',64]],
+    team:[['voltcat',60],['raikouju',62],['kaminarinbou',64]],
     reward:7200,
     badge:'thunder',
     pre:'かみなり台地へ よくきた！ でんきの ジムリーダー、ライデンだ。しびれる じゅんびは いいか！',

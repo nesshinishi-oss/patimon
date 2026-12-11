@@ -5126,16 +5126,37 @@ function renderBagHTML() {
 function bindBag(body, rerender) {
   body.querySelectorAll('[data-use]').forEach(b => b.addEventListener('click', async () => {
     const id = b.dataset.use;
-    if ((G.items[id] || 0) <= 0) return;
-    const idx = await pickParty({ title: `${ITEMS[id].name}を だれに つかう？`, aliveOnly: false, cancelable: true });
+    const it = ITEMS[id];
+    const stock = G.items[id] || 0;
+    if (!it || stock <= 0) return;
+    const idx = await pickParty({ title: `${it.name}を だれに つかう？`, aliveOnly: false, cancelable: true });
     if (idx == null) return;
     const m = G.party[idx];
-    const isExp = ITEMS[id] && ITEMS[id].kind === 'exp';
-    const res = isExp ? await useExpCandy(id, m) : applyItemToMon(id, m);
-    if (!res.ok) { toast(res.msg); Sfx.pop(); return; }
-    G.items[id]--;
+    const isExp = it.kind === 'exp';
+    /* なんこも つかう いみが あるのは 回復・けいけんちだけ。
+       じょうたいかいふく・ひんしかいふくは 1こで じゅうぶん。 */
+    const bulk = it.kind === 'heal' || it.kind === 'exp';
+    let qty = 1;
+    if (bulk && stock > 1) {
+      const picked = await pickQuantity({ title: `${it.name}を いくつ つかう？`, max: stock });
+      if (picked == null) return;
+      qty = picked;
+    }
+    let used = 0, lastMsg = '';
+    for (let n = 0; n < qty; n++) {
+      if ((G.items[id] || 0) <= 0) break;
+      const res = isExp ? await useExpCandy(id, m) : applyItemToMon(id, m);
+      if (!res.ok) {
+        if (used === 0) { toast(res.msg); Sfx.pop(); return; }
+        break;
+      }
+      G.items[id]--;
+      used++;
+      lastMsg = res.msg;
+    }
+    if (!used) return;
     if (isExp) Sfx.levelup(); else Sfx.heal();
-    toast(res.msg);
+    toast(used > 1 ? `${it.name}を ${used}こ つかった！ ${lastMsg}` : lastMsg);
     rerender();
     syncHUD();
   }));
@@ -5226,6 +5247,42 @@ function pickParty({ title = 'パチモンを えらぶ', aliveOnly = false, mus
 }
 
 /* ------- ショップ ------- */
+/* いくつ つかうか えらぶ。1こなら そのまま 1。 */
+function pickQuantity({ title = 'いくつ つかう？', max = 1, unit = 'こ' } = {}) {
+  return new Promise(resolve => {
+    max = Math.max(1, Math.floor(max));
+    if (max <= 1) { resolve(1); return; }
+    let qty = 1;
+    const draw = () => {
+      openModal(title, `
+        <div class="shop-buy">
+          <div class="shop-qty-row">
+            <button class="btn btn-blue" id="use-qty-minus" ${qty <= 1 ? 'disabled' : ''}>−</button>
+            <div class="shop-qty">${qty}<small>${unit}</small></div>
+            <button class="btn btn-blue" id="use-qty-plus" ${qty >= max ? 'disabled' : ''}>＋</button>
+            <button class="btn" id="use-qty-max">さいだい</button>
+          </div>
+          <div class="shop-total">さいだい <b>${max}${unit}</b> まで</div>
+          <div class="net-btn-row">
+            <button class="btn btn-yellow btn-big" id="use-qty-go">つかう</button>
+            <button class="btn" id="use-qty-back">やめる</button>
+          </div>
+        </div>`);
+      const minus = $('#use-qty-minus');
+      if (minus) minus.addEventListener('click', () => { if (qty > 1) { qty--; Sfx.click(); draw(); } });
+      const plus = $('#use-qty-plus');
+      if (plus) plus.addEventListener('click', () => { if (qty < max) { qty++; Sfx.click(); draw(); } });
+      const maxBtn = $('#use-qty-max');
+      if (maxBtn) maxBtn.addEventListener('click', () => { qty = max; Sfx.click(); draw(); });
+      const go = $('#use-qty-go');
+      if (go) go.addEventListener('click', () => { const n = qty; modalCloser = null; closeModal(); resolve(n); });
+      const back = $('#use-qty-back');
+      if (back) back.addEventListener('click', () => { modalCloser = null; closeModal(); resolve(null); });
+    };
+    draw();
+    modalCloser = () => { resolve(null); };
+  });
+}
 function openShop() {
   const groups = itemGroupsHTML(
     (id, it, kind) => !!it.shop && it.kind === kind,
