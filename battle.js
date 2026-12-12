@@ -599,7 +599,7 @@ function showBagMenu() {
   }
   const pvpLeft = id => (G.items[id] || 0) - (B && B.pvp && B.pvpUsed ? (B.pvpUsed[id] || 0) : 0);
   const usable = Object.entries(ITEMS).filter(([id, it]) =>
-    pvpLeft(id) > 0 && ['ball', 'heal', 'status', 'revive', 'battle'].includes(it.kind));
+    pvpLeft(id) > 0 && ['ball', 'heal', 'status', 'revive', 'battle', 'pp'].includes(it.kind));
   if (!usable.length) {
     a.innerHTML = actionHeader() + `<div class="btn wide" style="pointer-events:none;text-align:left">つかえる どうぐが ない！</div>
       <button class="btn wide" data-act="back">もどる</button>`;

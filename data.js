@@ -2765,6 +2765,11 @@ const ITEMS = {
   fullheal:    { name:'なんでもなおし', price:600, kind:'status', cure:'all', shop:true, desc:'すべての じょうたいを なおす。' },
   revive:      { name:'げんきのかけら', price:1500, kind:'revive', ratio:0.5, shop:true, desc:'ひんしの パチモンを HP はんぶんで ふっかつさせる。' },
   maxrevive:   { name:'げんきのかたまり', price:4000, kind:'revive', ratio:1, shop:true, desc:'ひんしの パチモンを HP まんたんで ふっかつさせる。' },
+  /* PPかいふく */
+  elixir:      { name:'ピーピーエイダー', price:1500, kind:'pp', pp:10, shop:true,
+                 desc:'すべての わざの PPを 10 かいふくする。' },
+  maxelixir:   { name:'ピーピーマックス', price:4000, kind:'pp', ppFull:true, shop:true,
+                 desc:'すべての わざの PPを すべて かいふくする。' },
   /* けいじゅけんアメ (6だんかい)
      下位3種は パチモン島 (Lv1〜100)、上位3種は 幻影諸島 (Lv100〜200) 向け。
      上位ほど 高いが 多くの けいけんちを あたえる。

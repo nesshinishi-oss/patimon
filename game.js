@@ -5030,6 +5030,7 @@ const BAG_GROUPS = [
   ['heal', 'かいふく', '🧪'],
   ['status', 'じょうたい', '💊'],
   ['revive', 'ふっかつ', '✨'],
+  ['pp', 'PPかいふく', '🔋'],
   ['exp', 'けいじゅけん', '🍬'],
   ['battle', 'バトル', '⚔'],
   ['held', 'もちもの', '🎒'],
@@ -5111,6 +5112,20 @@ function applyItemToMon(id, mon) {
     mon.status = null; mon.sleepTurns = 0;
     return { ok: true, msg: `${monName(mon)} が げんきに なった！ HP ${mon.hp}/${mon.maxHp}` };
   }
+  if (it.kind === 'pp') {
+    if (!Array.isArray(mon.moves) || !mon.moves.length) return { ok: false, msg: 'わざを おぼえていない…' };
+    let changed = 0;
+    for (const slot of mon.moves) {
+      const mv = MOVES[slot.id];
+      if (!mv) continue;
+      const max = mv.pp;
+      const cur = clamp(Number(slot.pp) || 0, 0, max);
+      const next = it.ppFull ? max : Math.min(max, cur + (it.pp || 0));
+      if (next > cur) { slot.pp = next; changed++; }
+    }
+    if (!changed) return { ok: false, msg: 'PPは もう まんたんだ！' };
+    return { ok: true, msg: `${monName(mon)} の わざの PPが かいふくした！` };
+  }
   return { ok: false, msg: 'いまは つかえない…' };
 }
 function equipHeldItem(id, idx) {
@@ -5146,7 +5161,7 @@ function renderBagHTML() {
     (id, it, kind) => it.kind === kind && (G.items[id] || 0) > 0,
     (id, it, kind, icon) => {
       let action;
-      if (kind === 'heal' || kind === 'status' || kind === 'revive' || kind === 'exp') {
+      if (kind === 'heal' || kind === 'status' || kind === 'revive' || kind === 'exp' || kind === 'pp') {
         action = `<button class="btn btn-green" data-use="${id}">つかう</button>`;
       } else if (kind === 'held') {
         action = `<button class="btn btn-blue" data-hold="${id}">もたせる</button>`;
@@ -5174,7 +5189,7 @@ function bindBag(body, rerender) {
     const isExp = it.kind === 'exp';
     /* なんこも つかう いみが あるのは 回復・けいけんちだけ。
        じょうたいかいふく・ひんしかいふくは 1こで じゅうぶん。 */
-    const bulk = it.kind === 'heal' || it.kind === 'exp';
+    const bulk = it.kind === 'heal' || it.kind === 'exp' || it.kind === 'pp';
     let qty = 1;
     if (bulk && stock > 1) {
       const picked = await pickQuantity({ title: `${it.name}を いくつ つかう？`, max: stock });
