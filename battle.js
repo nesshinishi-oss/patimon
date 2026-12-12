@@ -7,6 +7,11 @@
 let B = null;
 let battleLoopId = 0;
 
+/* やせいパチモンを たおしたときの おこづかい倍率。
+   けいじゅけんアメの ねだんに みあう ように 調整する。
+   （Lv100〜160 の 幻影諸島でも アメを 買える 金額になる） */
+const WILD_MONEY_MUL = 6;
+
 /* ---------------- 乱数 ----------------
    ネット対戦では 両方の ゲームで まったく おなじ 乱数を つかう ひつようが
    あるため、シミュレーション用の 乱数は brng() に まとめています。
@@ -2710,7 +2715,7 @@ async function handleVictory() {
       return;
     }
   } else {
-    const coins = ri(st.enemy.level * 4, st.enemy.level * 8);
+    const coins = ri(st.enemy.level * 4 * WILD_MONEY_MUL, st.enemy.level * 8 * WILD_MONEY_MUL);
     G.money += coins;
     await say(`しょうりきんとして ${coins}パチ ひろった。`);
   }
