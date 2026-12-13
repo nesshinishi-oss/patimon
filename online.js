@@ -860,6 +860,12 @@ function pvpCanUseItem(id, mon) {
   }
   if (it.kind === 'status') return !!(mon.status && curesFor(it).includes(mon.status));
   if (it.kind === 'revive') return mon.hp <= 0;
+  if (it.kind === 'pp') {
+    return Array.isArray(mon.moves) && mon.moves.some(slot => {
+      const mv = MOVES[slot.id];
+      return !!(mv && Number(slot.pp) < mv.pp);
+    });
+  }
   return false;
 }
 
@@ -1071,20 +1077,22 @@ async function pvpDoubleApplyItem(side, slot, act) {
   if (local) {
     const left = (G.items[act.id] || 0) - ((st.pvpUsed && st.pvpUsed[act.id]) || 0);
     if (left <= 0) return;
-    st.pvpUsed[act.id] = ((st.pvpUsed && st.pvpUsed[act.id]) || 0) + 1;
   }
   let target = Number(act.target);
   if (!Number.isInteger(target) || target < 0 || target >= team.length) target = 0;
   const mon = team[target];
   if (!mon) return;
   if (it.kind === 'battle') {
+    if (!acting) return;
+    if (local) st.pvpUsed[act.id] = ((st.pvpUsed && st.pvpUsed[act.id]) || 0) + 1;
     await say(local ? `${it.name}を つかった！` : `あいては ${it.name}を つかった！`);
-    if (acting) await changeStage(acting, it.stat, it.stages, true);
+    await changeStage(acting, it.stat, it.stages, true);
     updateBattleUI();
     return;
   }
   const res = applyItemToMon(act.id, mon);
   if (!res.ok) return;
+  if (local) st.pvpUsed[act.id] = ((st.pvpUsed && st.pvpUsed[act.id]) || 0) + 1;
   await say(local ? `${it.name}を つかった！` : `あいては ${it.name}を つかった！`);
   await say(res.msg);
   Sfx.heal();
@@ -1314,13 +1322,14 @@ async function pvpApplyItem(side, act) {
   if (local) {
     const left = (G.items[act.id] || 0) - ((st.pvpUsed && st.pvpUsed[act.id]) || 0);
     if (left <= 0) return;
-    st.pvpUsed[act.id] = ((st.pvpUsed && st.pvpUsed[act.id]) || 0) + 1;
   }
   let target = Number(act.target);
   if (!Number.isInteger(target) || target < 0 || target >= team.length) target = 0;
   const mon = team[target];
   if (!mon) return;
   if (it.kind === 'battle') {
+    if (!team[0]) return;
+    if (local) st.pvpUsed[act.id] = ((st.pvpUsed && st.pvpUsed[act.id]) || 0) + 1;
     await say(local ? `${it.name}を つかった！` : `あいては ${it.name}を つかった！`);
     await changeStage(team[0], it.stat, it.stages, true);
     updateBattleUI();
@@ -1328,6 +1337,7 @@ async function pvpApplyItem(side, act) {
   }
   const res = applyItemToMon(act.id, mon);
   if (!res.ok) return;
+  if (local) st.pvpUsed[act.id] = ((st.pvpUsed && st.pvpUsed[act.id]) || 0) + 1;
   await say(local ? `${it.name}を つかった！` : `あいては ${it.name}を つかった！`);
   await say(res.msg);
   Sfx.heal();

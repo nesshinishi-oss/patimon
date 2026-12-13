@@ -2819,7 +2819,9 @@ async function levelUpLoop(mon) {
     mon.level++;
     const oldMax = mon.maxHp;
     recalcStats(mon);
-    mon.hp = Math.min(mon.maxHp, mon.hp + Math.max(0, mon.maxHp - oldMax));
+    /* ひんしの まま レベルアップ した ときは、HPを ふやさない
+       （アメで ひんしが かいふく して しまわない ように）。 */
+    if (mon.hp > 0) mon.hp = Math.min(mon.maxHp, mon.hp + Math.max(0, mon.maxHp - oldMax));
     Sfx.levelup();
     updateBattleUI();
     await say(`${monName(mon)} は レベル${mon.level} に あがった！`);
@@ -2973,12 +2975,13 @@ async function evolveMon(mon, into) {
   } else {
     await wait(520);
   }
-  const ratio = mon.hp / mon.maxHp;
+  const ratio = mon.hp > 0 ? mon.hp / mon.maxHp : 0;
   mon.species = into;
   mon.evoPending = false;
   mon.ability = SPECIES[into].ability;
   recalcStats(mon);
-  mon.hp = clamp(Math.round(mon.maxHp * ratio), 1, mon.maxHp);
+  /* ひんしの まま しんか した ときは HPを 1に もどさない */
+  mon.hp = mon.hp > 0 ? clamp(Math.round(mon.maxHp * ratio), 1, mon.maxHp) : 0;
   G.dex.seen.add(into);
   G.dex.caught.add(into);
   updateBattleUI();
