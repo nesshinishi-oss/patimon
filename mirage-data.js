@@ -630,7 +630,7 @@ Object.assign(SPECIES, {
   },
   kagenmirage: {
     id:'kagenmirage', name:'カゲンミラージュ', types:['dragon','fire'],
-    base:{hp:120,atk:150,def:110,spa:150,spd:110,spe:130}, catch:35, exp:240, growth:'slow', ability:'flashfire',
+    base:{hp:120,atk:160,def:110,spa:160,spd:110,spe:130}, catch:35, exp:240, growth:'slow', ability:'flashfire',
     from:'ryuuhi', evoStage:2,
     learn:[[1,'flamethrower'],[1,'dragonpulse'],[1,'infernowave'],[1,'miragedraco'],[1,'dragondance'],[1,'scaleburst'],[1,'heatveil'],[1,'sunnyday'],[1,'willowisp'],[10,'dragonbreath'],[20,'dragonclaw'],[20,'dragonfang'],[20,'blazeclaw'],[20,'firepunch'],[30,'dragonrush'],[30,'flamewheel'],[30,'emberstorm'],[32,'fireblast'],[38,'dragonstorm'],[40,'flareblitz'],[44,'skyclaw'],[50,'wyrmveil'],[50,'overheat'],[56,'originroar'],[64,'sunburst'],[72,'dracometeor']],
     desc:'かげと ほのおを あやつる りゅう。その すがたは ゆらめいて、つかもうとすると きえる。',
@@ -646,7 +646,7 @@ Object.assign(SPECIES, {
   },
   icerevia: {
     id:'icerevia', name:'アイスリヴァイア', types:['water','ice'],
-    base:{hp:130,atk:100,def:115,spa:145,spd:125,spe:115}, catch:45, exp:228, growth:'mediumSlow', ability:'stormdrain',
+    base:{hp:130,atk:100,def:115,spa:165,spd:125,spe:115}, catch:45, exp:228, growth:'mediumSlow', ability:'stormdrain',
     from:'kooriuo', evoStage:2,
     learn:[[1,'icebeam'],[1,'surf'],[1,'prismhail'],[1,'mirageice'],[1,'hail'],[1,'haze'],[1,'iceveil'],[1,'aquajet'],[1,'mirrorwave'],[10,'icywind'],[10,'snowburst'],[10,'brinejet'],[20,'aurorabeam'],[20,'frostclaw'],[20,'icepunch'],[20,'scald'],[20,'bubblebeam'],[20,'waterfall'],[30,'blizzard'],[36,'tidalprism'],[40,'glaciercrash'],[42,'absolutezero'],[48,'frozenmirror'],[54,'oceanorb'],[62,'blizzard'],[70,'hydropump']],
     desc:'こおりの うみを しはいする りゅう。その といきは うみを こおらせ、ゆきを ふらせる。',
@@ -662,7 +662,7 @@ Object.assign(SPECIES, {
   },
   dreamirage: {
     id:'dreamirage', name:'ドリームミラージュ', types:['psychic','fairy'],
-    base:{hp:115,atk:80,def:95,spa:160,spd:145,spe:125}, catch:45, exp:228, growth:'mediumSlow', ability:'tintedlens',
+    base:{hp:115,atk:80,def:95,spa:160,spd:155,spe:136}, catch:45, exp:228, growth:'mediumSlow', ability:'tintedlens',
     from:'yumemi', evoStage:2,
     learn:[[1,'psychic'],[1,'moonblast'],[1,'astralbeam'],[1,'miragefairy'],[1,'hypnosis'],[1,'storedpower'],[1,'lightscreen'],[1,'reflect'],[1,'rest'],[1,'fairywind'],[10,'confusion'],[10,'drainingkiss'],[20,'psybeam'],[20,'dreamclaw'],[20,'prismkiss'],[20,'dazzlinggleam'],[30,'dreameater'],[30,'moonpetal'],[30,'playrough'],[32,'psyshock'],[38,'starlight'],[44,'dreamkiss'],[50,'mindveil'],[56,'radiance'],[64,'psychic'],[72,'futuresight']],
     desc:'みる ものの ゆめを さまよう せいれい。その ゆめは とても しあわせで、さめたく なくなる。',
@@ -678,7 +678,7 @@ Object.assign(SPECIES, {
   },
   flowermirage: {
     id:'flowermirage', name:'フラワーミラージュ', types:['grass','psychic'],
-    base:{hp:120,atk:85,def:105,spa:150,spd:140,spe:120}, catch:45, exp:228, growth:'mediumSlow', ability:'waterabsorb',
+    base:{hp:130,atk:85,def:105,spa:160,spd:140,spe:120}, catch:45, exp:228, growth:'mediumSlow', ability:'waterabsorb',
     from:'hanami', evoStage:2,
     learn:[[1,'energyball'],[1,'moonblast'],[1,'bloomprism'],[1,'miragefairy'],[1,'leechseed'],[1,'synthesis'],[1,'sleeppowder'],[1,'seedcannon'],[1,'bulletseed'],[1,'hypnosis'],[10,'razorleaf'],[10,'drainingkiss'],[20,'gigadrain'],[20,'thornwhip'],[20,'rootgrasp'],[20,'psybeam'],[20,'psyshock'],[30,'petalstorm'],[30,'petalblizzard'],[30,'psychic'],[36,'feywind'],[42,'starlight'],[48,'photosynth'],[54,'fairyveil'],[62,'radiance'],[70,'petalstorm']],
     desc:'はなばたけの ぬし。その かおりは みる ものの こころを いやし、ゆめへ といざなう。',
@@ -694,7 +694,7 @@ Object.assign(SPECIES, {
   },
   boltmirage: {
     id:'boltmirage', name:'ボルトミラージュ', types:['electric','steel'],
-    base:{hp:105,atk:125,def:145,spa:140,spd:115,spe:110}, catch:45, exp:228, growth:'mediumFast', ability:'voltabsorb',
+    base:{hp:105,atk:125,def:155,spa:140,spd:135,spe:114}, catch:45, exp:228, growth:'mediumFast', ability:'voltabsorb',
     from:'denji', evoStage:2,
     learn:[[1,'thunderbolt'],[1,'flashcannon'],[1,'thunder'],[1,'miragebolt'],[1,'thundershock'],[1,'sparkveil'],[1,'bulletpunch'],[1,'irondefense'],[1,'magnetveil'],[1,'protect'],[10,'chargebeam'],[10,'metalclaw'],[10,'metalspike'],[20,'spark'],[20,'staticclaw'],[20,'thunderpunch'],[20,'voltfeather'],[30,'ioncannon'],[30,'wildcharge'],[30,'meteormash'],[36,'railcannon'],[42,'lightningwhip'],[48,'chargefield'],[54,'steelvow'],[62,'thunderstorm'],[70,'railcannon']],
     desc:'でんきと はがねを あやつる きょだいな きかい。その からだに ふれると すべての でんきが きえる。',
@@ -722,7 +722,7 @@ Object.assign(SPECIES, {
   },
   raikouju: {
     id:'raikouju', name:'ライコウジュ', types:['electric','grass'],
-    base:{hp:100,atk:98,def:92,spa:138,spd:108,spe:124}, catch:15, exp:338, growth:'mediumFast', ability:'lightningrod',
+    base:{hp:140,atk:98,def:92,spa:168,spd:108,spe:124}, catch:15, exp:338, growth:'mediumFast', ability:'lightningrod',
     from:'denkisou', evoStage:3,
     learn:[[1,'thunderbolt'],[1,'energyball'],[1,'thunder'],[1,'mirageleaf'],[1,'thundershock'],[1,'thunderwave'],[1,'seedcannon'],[1,'bulletseed'],[1,'leechseed'],[1,'synthesis'],[10,'chargebeam'],[10,'vinewhip'],[10,'razorleaf'],[20,'spark'],[20,'thunderpunch'],[20,'gigadrain'],[20,'miragebolt'],[30,'wildcharge'],[34,'leafstorm'],[40,'solarbeam'],[46,'thunderstorm'],[52,'photosynth'],[58,'ioncannon'],[66,'petalstorm']],
     desc:'らいうんの したで そだつ でんきの たいぼく。その えだに ふれると しびれる。',
@@ -745,7 +745,7 @@ Object.assign(SPECIES, {
   },
   haganeou: {
     id:'haganeou', name:'ハガネオウ', types:['fire','steel'],
-    base:{hp:105,atk:132,def:128,spa:100,spd:92,spe:100}, catch:16, exp:338, growth:'mediumSlow', ability:'heatproof',
+    base:{hp:105,atk:152,def:158,spa:100,spd:122,spe:100}, catch:16, exp:338, growth:'mediumSlow', ability:'heatproof',
     from:'kouba', evoStage:3,
     learn:[[1,'flareblitz'],[1,'ironstorm'],[1,'fireblast'],[1,'titaniumcrash'],[1,'ember'],[1,'sunnyday'],[1,'willowisp'],[1,'bulletpunch'],[1,'irondefense'],[1,'protect'],[10,'metalclaw'],[10,'metalspike'],[20,'firepunch'],[20,'blazeclaw'],[30,'flamethrower'],[30,'flamewheel'],[30,'irontail'],[36,'flareblitz'],[42,'flashcannon'],[48,'infernowave'],[50,'overheat'],[54,'ironstorm'],[60,'heatveil'],[68,'finalblow']],
     desc:'やまの かじばを まもる てつの おう。その たてがわは どんな ほのおも はねかえす。',
@@ -768,7 +768,7 @@ Object.assign(SPECIES, {
   },
   daichihime: {
     id:'daichihime', name:'ダイチヒメ', types:['ground','fairy'],
-    base:{hp:125,atk:82,def:118,spa:118,spd:112,spe:105}, catch:15, exp:335, growth:'mediumSlow', ability:'filter',
+    base:{hp:145,atk:82,def:118,spa:168,spd:112,spe:146}, catch:15, exp:335, growth:'mediumSlow', ability:'filter',
     from:'sabakuri', evoStage:3,
     learn:[[1,'earthpower'],[1,'moonblast'],[1,'playrough'],[1,'earthpillar'],[1,'mudslap'],[1,'fairywind'],[1,'moonlight'],[1,'charm'],[1,'rest'],[10,'bulldoze'],[10,'drainingkiss'],[20,'dig'],[20,'sandclaw'],[20,'prismkiss'],[30,'mudcannon'],[30,'earthquake'],[30,'moonpetal'],[36,'earthpower'],[40,'starlight'],[42,'dazzlinggleam'],[48,'terraquake'],[54,'moonblast'],[60,'earthpillar'],[68,'radiance']],
     desc:'だいちの めぐみを まもる ひめ。その あしもとから はなと みどりが あふれでる。',
@@ -791,7 +791,7 @@ Object.assign(SPECIES, {
   },
   venomgear: {
     id:'venomgear', name:'ヴェノムギア', types:['poison','steel'],
-    base:{hp:108,atk:118,def:132,spa:104,spd:98,spe:100}, catch:16, exp:338, growth:'mediumSlow', ability:'ironbarbs',
+    base:{hp:108,atk:138,def:152,spa:134,spd:98,spe:100}, catch:16, exp:338, growth:'mediumSlow', ability:'ironbarbs',
     from:'dokuhagane', evoStage:3,
     learn:[[1,'sludgebomb'],[1,'flashcannon'],[1,'ironstorm'],[1,'venomstorm'],[1,'poisonsting'],[1,'acidarmor'],[1,'toxic'],[1,'corrode'],[1,'bulletpunch'],[1,'irondefense'],[1,'protect'],[10,'metalclaw'],[10,'metalspike'],[20,'poisonjab'],[20,'toxicclaw'],[20,'venoshock'],[20,'sludge'],[30,'irontail'],[38,'sludgewave'],[44,'flashcannon'],[50,'plaguewind'],[56,'railcannon'],[62,'venomstorm'],[70,'titaniumcrash']],
     desc:'どくの はがねを きたえた きかいの ような パチモン。まわる ギアから どくの けむりが でる。',
@@ -814,7 +814,7 @@ Object.assign(SPECIES, {
   },
   yominoou: {
     id:'yominoou', name:'ヨミノオウ', types:['psychic','dark'],
-    base:{hp:100,atk:80,def:92,spa:140,spd:110,spe:118}, catch:14, exp:342, growth:'slow', ability:'infiltrator',
+    base:{hp:140,atk:80,def:92,spa:140,spd:130,spe:128}, catch:14, exp:342, growth:'slow', ability:'infiltrator',
     from:'kurayami', evoStage:3,
     learn:[[1,'psychic'],[1,'darkpulse'],[1,'shadowball'],[1,'nightfall'],[1,'hypnosis'],[1,'confuseray'],[1,'storedpower'],[1,'calmmind'],[1,'lightscreen'],[1,'reflect'],[10,'confusion'],[10,'bite'],[20,'psybeam'],[20,'psyshock'],[20,'crunch'],[20,'suckerpunch'],[20,'nightclaw'],[30,'dreameater'],[30,'foulplay'],[38,'psychowave'],[44,'nastyplot'],[50,'blackhole'],[56,'futuresight'],[62,'astralbeam'],[70,'voidwave']],
     desc:'よみの くにを しはいする おう。その ひとみを のぞいた ものは みらいを みるという。',
@@ -837,7 +837,7 @@ Object.assign(SPECIES, {
   },
   raijinmoth: {
     id:'raijinmoth', name:'ライジンモス', types:['bug','electric'],
-    base:{hp:96,atk:112,def:90,spa:130,spd:100,spe:130}, catch:13, exp:340, growth:'mediumFast', ability:'technician',
+    base:{hp:96,atk:112,def:110,spa:140,spd:110,spe:130}, catch:13, exp:340, growth:'mediumFast', ability:'technician',
     from:'jiraibachi', evoStage:3,
     learn:[[1,'xscissor'],[1,'thunderbolt'],[1,'swarmwave'],[1,'staticclaw'],[1,'stringshot'],[1,'megadrain'],[1,'thundershock'],[1,'thunderwave'],[1,'agility'],[1,'lightscreen'],[1,'protect'],[10,'bugbite'],[10,'chargebeam'],[20,'miragebug'],[20,'spark'],[20,'thunderpunch'],[20,'voltfeather'],[30,'prismsting'],[34,'bugbuzz'],[40,'thunder'],[46,'illusionscale'],[52,'thunderstorm'],[58,'carapacecrush'],[66,'ioncannon']],
     desc:'かみなりの よるに あらわれる ちょう。はばたきが らいめいを よびよせる。',
@@ -860,7 +860,7 @@ Object.assign(SPECIES, {
   },
   hyougaryuu: {
     id:'hyougaryuu', name:'ヒョウガリュウ', types:['dragon','ice'],
-    base:{hp:115,atk:138,def:112,spa:116,spd:104,spe:110}, catch:12, exp:348, growth:'slow', ability:'icebody',
+    base:{hp:115,atk:148,def:122,spa:116,spd:114,spe:110}, catch:12, exp:348, growth:'slow', ability:'icebody',
     from:'hyourin', evoStage:3,
     learn:[[1,'dragonrush'],[1,'icebeam'],[1,'glaciercrash'],[1,'dragonstorm'],[1,'dragondance'],[1,'scaleburst'],[1,'hail'],[1,'haze'],[1,'iceveil'],[10,'dragonbreath'],[10,'icywind'],[10,'snowburst'],[20,'dragonclaw'],[20,'dragonfang'],[20,'aurorabeam'],[20,'frostclaw'],[20,'icepunch'],[30,'dragonuppercut'],[40,'blizzard'],[46,'absolutezero'],[52,'dragonstorm'],[58,'prismhail'],[64,'wyrmveil'],[72,'dracometeor']],
     desc:'ひゃっかの こおりを まとった りゅうの おう。その ほえる こえは やまを こおらせる。',
@@ -883,7 +883,7 @@ Object.assign(SPECIES, {
   },
   arashitaka: {
     id:'arashitaka', name:'アラシタカ', types:['flying','ground'],
-    base:{hp:108,atk:132,def:96,spa:100,spd:88,spe:132}, catch:14, exp:342, growth:'mediumFast', ability:'intimidate',
+    base:{hp:108,atk:132,def:146,spa:100,spd:158,spe:132}, catch:14, exp:342, growth:'mediumFast', ability:'intimidate',
     from:'sunakaze', evoStage:3,
     learn:[[1,'bravebird'],[1,'earthpower'],[1,'skyfall'],[1,'tempest'],[1,'peck'],[1,'featherstorm'],[1,'agility'],[1,'roost'],[1,'mudslap'],[10,'wingattack'],[10,'aerialace'],[10,'bulldoze'],[20,'sandclaw'],[20,'rockslide'],[30,'fly'],[30,'talonstrike'],[30,'earthquake'],[30,'stoneedge'],[38,'terraquake'],[44,'skyfall'],[50,'tempest'],[56,'rockfall'],[62,'hurricane'],[70,'skyclaw']],
     desc:'あらしを よぶ そらの おう。つばさが つくる つむじかぜは やまを けずる。',
@@ -899,7 +899,7 @@ Object.assign(SPECIES, {
   },
   ganrai: {
     id:'ganrai', name:'ガンライ', types:['rock','electric'],
-    base:{hp:108,atk:120,def:138,spa:96,spd:98,spe:72}, catch:45, exp:232, growth:'mediumSlow', ability:'lightningrod',
+    base:{hp:128,atk:130,def:158,spa:96,spd:98,spe:72}, catch:45, exp:232, growth:'mediumSlow', ability:'lightningrod',
     from:'ishiden', evoStage:2,
     learn:[[1,'rockwave'],[1,'thunderbolt'],[1,'stoneedge'],[1,'staticclaw'],[1,'rockblast'],[1,'sandstorm'],[1,'thundershock'],[1,'thunderwave'],[1,'protect'],[10,'rockthrow'],[10,'chargebeam'],[20,'rockslide'],[20,'powergem'],[20,'miragestone'],[20,'spark'],[20,'thunderpunch'],[30,'wildcharge'],[34,'rockpolish'],[40,'thunder'],[40,'crystalcannon'],[46,'earthpillar'],[52,'ioncannon'],[58,'bouldercrash'],[64,'thunderstorm']],
     desc:'いわの からだに かみなりを ためこむ きょだいな パチモン。その いびきは らいめいの よう。',
@@ -915,7 +915,7 @@ Object.assign(SPECIES, {
   },
   haganelea: {
     id:'haganelea', name:'ハガネレア', types:['grass','steel'],
-    base:{hp:105,atk:122,def:138,spa:92,spd:98,spe:88}, catch:45, exp:230, growth:'mediumSlow', ability:'sapsipper',
+    base:{hp:135,atk:122,def:148,spa:92,spd:148,spe:88}, catch:45, exp:230, growth:'mediumSlow', ability:'sapsipper',
     from:'kusabine', evoStage:2,
     learn:[[1,'metalspike'],[1,'razorleaf'],[1,'ironstorm'],[1,'seedcannon'],[1,'bulletseed'],[1,'leechseed'],[1,'synthesis'],[1,'sleeppowder'],[1,'bulletpunch'],[1,'protect'],[10,'vinewhip'],[10,'metalclaw'],[20,'thornwhip'],[20,'gigadrain'],[30,'energyball'],[30,'irontail'],[30,'meteormash'],[34,'irondefense'],[40,'seedcannon'],[46,'flashcannon'],[52,'leafstorm'],[58,'titaniumcrash'],[64,'petalstorm']],
     desc:'はがねの はを もつ きょだいな くさ。その つるは てつの ように しなる。',
@@ -931,7 +931,7 @@ Object.assign(SPECIES, {
   },
   hyougane: {
     id:'hyougane', name:'ヒョウガネ', types:['ice','steel'],
-    base:{hp:106,atk:110,def:140,spa:110,spd:104,spe:76}, catch:45, exp:232, growth:'mediumSlow', ability:'icebody',
+    base:{hp:106,atk:140,def:140,spa:110,spd:124,spe:76}, catch:45, exp:232, growth:'mediumSlow', ability:'icebody',
     from:'kooribane', evoStage:2,
     learn:[[1,'icebeam'],[1,'flashcannon'],[1,'glaciercrash'],[1,'ironstorm'],[1,'hail'],[1,'haze'],[1,'iceveil'],[1,'bulletpunch'],[1,'protect'],[10,'icywind'],[10,'snowburst'],[10,'metalclaw'],[10,'metalspike'],[20,'aurorabeam'],[20,'frostclaw'],[20,'icepunch'],[30,'irontail'],[30,'meteormash'],[34,'irondefense'],[40,'blizzard'],[46,'prismhail'],[52,'railcannon'],[58,'absolutezero'],[64,'titaniumcrash']],
     desc:'ひょうがの はがねを まとった パチモン。その からだは せんねんの こおりで できている。',
@@ -947,7 +947,7 @@ Object.assign(SPECIES, {
   },
   seikenshi: {
     id:'seikenshi', name:'セイケンシ', types:['fighting','fairy'],
-    base:{hp:108,atk:142,def:100,spa:78,spd:94,spe:118}, catch:42, exp:232, growth:'mediumFast', ability:'guts',
+    base:{hp:108,atk:162,def:100,spa:78,spd:94,spe:148}, catch:42, exp:232, growth:'mediumFast', ability:'guts',
     from:'kobushimaru', evoStage:2,
     learn:[[1,'closecombat'],[1,'playrough'],[1,'meteorfist'],[1,'moonblast'],[1,'machpunch'],[1,'seismictoss'],[1,'bulletpunch'],[1,'bulkup'],[1,'fairywind'],[1,'charm'],[10,'karatechop'],[10,'drainingkiss'],[20,'brickbreak'],[20,'poisonjab'],[20,'extremespeed'],[20,'prismkiss'],[30,'shadowkick'],[30,'meteormash'],[34,'swordsdance'],[40,'finalblow'],[46,'moonpetal'],[52,'dragonuppercut'],[58,'dazzlinggleam'],[64,'battlecry']],
     desc:'せいなる こぶしを もつ けんし。その いちげきは 星の ひかりを まとう。',
@@ -963,7 +963,7 @@ Object.assign(SPECIES, {
   },
   psychodoku: {
     id:'psychodoku', name:'サイコドク', types:['poison','psychic'],
-    base:{hp:104,atk:76,def:98,spa:146,spd:118,spe:104}, catch:43, exp:232, growth:'mediumSlow', ability:'infiltrator',
+    base:{hp:104,atk:76,def:98,spa:156,spd:148,spe:104}, catch:43, exp:232, growth:'mediumSlow', ability:'infiltrator',
     from:'dokume', evoStage:2,
     learn:[[1,'sludgebomb'],[1,'psychic'],[1,'venomstorm'],[1,'psychowave'],[1,'poisonsting'],[1,'toxic'],[1,'corrode'],[1,'hypnosis'],[1,'calmmind'],[1,'lightscreen'],[10,'confusion'],[20,'poisonjab'],[20,'toxicclaw'],[20,'venoshock'],[20,'sludge'],[20,'psybeam'],[20,'psyshock'],[30,'dreameater'],[34,'acidveil'],[40,'plaguewind'],[46,'futuresight'],[52,'sludgewave'],[58,'astralbeam'],[64,'venomstorm']],
     desc:'どくを エスパーで あやつる パチモン。その ねんりきは あいての いしを とかす。',
@@ -979,7 +979,7 @@ Object.assign(SPECIES, {
   },
   meidou: {
     id:'meidou', name:'メイドウ', types:['ghost','ground'],
-    base:{hp:116,atk:94,def:116,spa:126,spd:110,spe:82}, catch:44, exp:232, growth:'mediumSlow', ability:'filter',
+    base:{hp:126,atk:104,def:126,spa:136,spd:120,spe:82}, catch:44, exp:232, growth:'mediumSlow', ability:'filter',
     from:'tsuchibou', evoStage:2,
     learn:[[1,'shadowball'],[1,'earthpower'],[1,'spiritwave'],[1,'earthpillar'],[1,'lick'],[1,'confuseray'],[1,'nightshade'],[1,'willowisp'],[1,'mudslap'],[1,'protect'],[10,'bulldoze'],[20,'hex'],[20,'shadowclaw'],[20,'phantomclaw'],[20,'dig'],[20,'sandclaw'],[30,'mudcannon'],[30,'earthquake'],[34,'curse'],[40,'shadowforce'],[46,'terraquake'],[52,'nightfall'],[58,'earthpillar'],[64,'blackhole']],
     desc:'つちの したの よみじを さまよう パチモン。その あしもとには つめたい かぜが ふく。',
@@ -995,7 +995,7 @@ Object.assign(SPECIES, {
   },
   daichimaru: {
     id:'daichimaru', name:'ダイチマル', types:['normal','ground'],
-    base:{hp:148,atk:128,def:114,spa:66,spd:96,spe:88}, catch:45, exp:230, growth:'mediumFast', ability:'owntempo',
+    base:{hp:148,atk:158,def:114,spa:66,spd:96,spe:88}, catch:45, exp:230, growth:'mediumFast', ability:'owntempo',
     from:'tsuchimaru', evoStage:2,
     learn:[[1,'bodyslam'],[1,'earthquake'],[1,'doubleedge'],[1,'terraquake'],[1,'tackle'],[1,'quickattack'],[1,'rest'],[1,'protect'],[1,'mudslap'],[1,'counterstance'],[10,'swift'],[10,'bulldoze'],[20,'headbutt'],[20,'extremespeed'],[20,'dig'],[20,'sandclaw'],[20,'rockslide'],[30,'stoneedge'],[34,'bulkup'],[40,'crushgrip'],[46,'earthpillar'],[50,'hyperbeam'],[52,'doubleedge'],[58,'finalblow'],[64,'earthquake']],
     desc:'やまほどの からだを もつ パチモン。ねそべると ちいさな おかが できる。',
@@ -1011,7 +1011,7 @@ Object.assign(SPECIES, {
   },
   ankokuryuu: {
     id:'ankokuryuu', name:'アンコクリュウ', types:['dragon','dark'],
-    base:{hp:112,atk:138,def:104,spa:120,spd:96,spe:116}, catch:12, exp:348, growth:'slow', ability:'moxie',
+    base:{hp:112,atk:168,def:104,spa:160,spd:96,spe:116}, catch:12, exp:348, growth:'slow', ability:'moxie',
     from:'kokuryuu', evoStage:2,
     learn:[[1,'dragonclaw'],[1,'crunch'],[1,'dragonpulse'],[1,'nightfall'],[1,'scaleburst'],[1,'nastyplot'],[10,'dragonbreath'],[10,'bite'],[20,'dragonfang'],[20,'knockoff'],[20,'suckerpunch'],[20,'nightclaw'],[30,'dragonuppercut'],[30,'skyclaw'],[30,'foulplay'],[30,'voidwave'],[36,'dragondance'],[42,'dragonrush'],[48,'darkpulse'],[54,'dragonstorm'],[60,'blackhole'],[66,'dracometeor']],
     desc:'やみの りゅう。その うろこは すべての ひかりを すいこみ、よるを まとう。',

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>mobile test</title>
+<style>html,body{margin:0;padding:0}iframe{border:0;width:324px;height:589px;display:block}</style>
+</head>
+<body>
+<iframe id="f" src="../index.html?v=33"></iframe>
+<script>
+window.__ready = false;
+document.getElementById('f').addEventListener('load', () => {
+  const w = document.getElementById('f').contentWindow;
+  setTimeout(() => { window.__ready = true; }, 800);
+});
+</script>
+</body>
+</html>

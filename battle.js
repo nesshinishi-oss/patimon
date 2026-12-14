@@ -7,10 +7,13 @@
 let B = null;
 let battleLoopId = 0;
 
-/* やせいパチモンを たおしたときの おこづかい倍率。
-   けいじゅけんアメの ねだんに みあう ように 調整する。
-   （Lv100〜160 の 幻影諸島でも アメを 買える 金額になる） */
-const WILD_MONEY_MUL = 6;
+/* やせいパチモンを たおしたときの おこづかい。
+   レベルが あがるほど 1たい あたりの 金額が 大きく なる 曲線にして、
+   低レベルの 稼ぎで アメを まとめ買い しすぎず、
+   幻影諸島では 高レベル用の アメを 買える 金額に なるようにする。 */
+const WILD_MONEY_EXP = 1.6;
+const WILD_MONEY_LO = 2;
+const WILD_MONEY_HI = 4;
 
 /* ---------------- 乱数 ----------------
    ネット対戦では 両方の ゲームで まったく おなじ 乱数を つかう ひつようが
@@ -455,16 +458,25 @@ async function onEntry(side, mon) {
     Sfx.pop();
     updateBattleUI();
     await say(`${monName(src)} の いかくで ${monName(target)} の こうげきが さがった！`);
+    /* まけんき / かちき: いかくで さがった ときも はんげきする */
+    if (target.ability === 'defiant' && !st.over) await changeStage(target, 'atk', 2, true);
+    if (target.ability === 'competitive' && !st.over) await changeStage(target, 'spa', 2, true);
   }
 }
 function startBattleLoop() {
   cancelAnimationFrame(battleLoopId);
-  const step = () => {
+  let lastDraw = 0;
+  const step = now => {
     if (!B) return;
-    drawBattleMon($('#enemy-canvas'), activeMonAt('enemy', 0), false);
-    drawBattleMon($('#enemy2-canvas'), activeMonAt('enemy', 1), false);
-    drawBattleMon($('#player-canvas'), activeMonAt('player', 0), true);
-    drawBattleMon($('#player2-canvas'), activeMonAt('player', 1), true);
+    /* スプライトの ゆれは 30fpsで じゅうぶん。
+       4まいの キャンバスを 60fpsで 描きなおす のを やめる。 */
+    if (now - lastDraw >= 33) {
+      lastDraw = now;
+      drawBattleMon($('#enemy-canvas'), activeMonAt('enemy', 0), false);
+      drawBattleMon($('#enemy2-canvas'), activeMonAt('enemy', 1), false);
+      drawBattleMon($('#player-canvas'), activeMonAt('player', 0), true);
+      drawBattleMon($('#player2-canvas'), activeMonAt('player', 1), true);
+    }
     battleLoopId = requestAnimationFrame(step);
   };
   battleLoopId = requestAnimationFrame(step);
@@ -472,6 +484,9 @@ function startBattleLoop() {
 function stopBattleLoop() { cancelAnimationFrame(battleLoopId); }
 function drawBattleMon(canvas, mon, isPlayer) {
   if (!canvas) return;
+  /* シングルで つかわない 2ばんめの スロットは 描かない */
+  const wrap = canvas.closest('.combatant');
+  if (wrap && wrap.classList.contains('hidden')) return;
   const c = canvas.getContext('2d');
   c.clearRect(0, 0, canvas.width, canvas.height);
   if (!mon) return;
@@ -1710,18 +1725,48 @@ async function executeMove(attacker, defender, moveId, isPlayer, opts = {}) {
     return { hit: false };
   }
 
-  /* タイプ むこう */
-  let eff = typeEffect(move.type, SPECIES[defender.species].types);
-  const scrappyGhost = attacker.ability === 'scrappy'
-    && (move.type === 'normal' || move.type === 'fighting')
-    && SPECIES[defender.species].types.includes('ghost');
-  if (eff === 0 && !scrappyGhost) {
-    await say(`しかし ${monName(defender)} には きかないようだ…`);
-    return { hit: false };
-  }
-  if (move.type === 'ground' && defender.ability === 'levitate' && attacker.ability !== 'moldbreaker') {
-    await say(`しかし ${monName(defender)} には きかないようだ…`);
-    return { hit: false };
+  /* タイプ むこう。へんかわざは タイプの あいしょうで ふせがない
+     （ゴーストに たいする なきごえ / つるぎのまい など）。
+     ただし でんじは の じめん、ねむりごな の くさ など、
+     わざ ごとの むこうは のこす。 */
+  if (move.cat !== 'status') {
+    let eff = typeEffect(move.type, SPECIES[defender.species].types);
+    const scrappyGhost = attacker.ability === 'scrappy'
+      && (move.type === 'normal' || move.type === 'fighting')
+      && SPECIES[defender.species].types.includes('ghost');
+    if (eff === 0 && !scrappyGhost) {
+      await say(`しかし ${monName(defender)} には きかないようだ…`);
+      return { hit: false };
+    }
+    if (move.type === 'ground' && defender.ability === 'levitate' && attacker.ability !== 'moldbreaker') {
+      await say(`しかし ${monName(defender)} には きかないようだ…`);
+      return { hit: false };
+    }
+  } else {
+    /* でんじは: じめんタイプ・でんきを すいとる とくせい には きかない */
+    if (moveId === 'thunderwave') {
+      if (SPECIES[defender.species].types.includes('ground')) {
+        await say(`しかし ${monName(defender)} には きかないようだ…`);
+        return { hit: false };
+      }
+      if (defender.ability === 'voltabsorb' || defender.ability === 'lightningrod') {
+        if (defender.ability === 'lightningrod') {
+          await say(`${monName(defender)} は でんきを ひきよせた！`);
+          await changeStage(defender, 'spa', 1, true);
+        } else {
+          const heal = Math.max(1, Math.floor(defender.maxHp / 4));
+          defender.hp = Math.min(defender.maxHp, defender.hp + heal);
+          await say(`${monName(defender)} は でんきを すいとり、HPを かいふくした！`);
+          updateBattleUI();
+        }
+        return { hit: false };
+      }
+    }
+    /* こな わざ: くさタイプには きかない */
+    if (move.powder && SPECIES[defender.species].types.includes('grass')) {
+      await say(`しかし ${monName(defender)} には きかないようだ…`);
+      return { hit: false };
+    }
   }
 
   /* わざを すいとる とくせい */
@@ -1855,8 +1900,8 @@ async function executeMultiHit(attacker, defender, move, moveId, isPlayer, opts 
    じぶんの のうりょく / はかいこうせん の 反動）を 1かいだけ 処理する。 */
 async function applyAttackerAfter(attacker, move, dmg, opts = {}) {
   if (!attacker || attacker.hp <= 0) return;
-  /* いのちのたま */
-  if (attacker.heldItem === 'lifeorb' && attacker.hp > 0) {
+  /* いのちのたま (マジックガードは はんどうを うけない) */
+  if (attacker.heldItem === 'lifeorb' && attacker.hp > 0 && attacker.ability !== 'magicguard') {
     const rec = Math.max(1, Math.floor(attacker.maxHp / 10));
     attacker.hp = Math.max(0, attacker.hp - rec);
     updateBattleUI();
@@ -1979,7 +2024,7 @@ async function applyDamage(attacker, defender, move, isPlayer, opts = {}) {
       const r = brng();
       await inflictStatus(attacker, r < 0.34 ? 'slp' : r < 0.67 ? 'psn' : 'par');
     }
-    if (defender.ability === 'ironbarbs') {
+    if (defender.ability === 'ironbarbs' && attacker.ability !== 'magicguard') {
       const d = Math.max(1, Math.floor(attacker.maxHp / 8));
       attacker.hp = Math.max(0, attacker.hp - d);
       updateBattleUI();
@@ -1992,6 +2037,8 @@ async function applyDamage(attacker, defender, move, isPlayer, opts = {}) {
   if (move.knockoff && defender.heldItem) {
     const it = ITEMS[defender.heldItem];
     if (it) await say(`${monName(defender)} の ${it.name}を はたきおとした！`);
+    /* こだわりアイテムを うしなったら わざの ロックも とかす */
+    if (['choiceband', 'choicespecs', 'choicescarf'].includes(defender.heldItem)) defender.choiceLock = null;
     defender.heldItem = null;
   }
 
@@ -2108,9 +2155,16 @@ function chooseEnemyMove() {
   if (!st) return null;
   const foe = st.enemy, me = activeMon();
   if (!foe) return null;
+  const choiceItems = ['choiceband', 'choicespecs', 'choicescarf'];
   if (foe.choiceLock) {
-    const locked = foe.moves.find(m => m.id === foe.choiceLock && m.pp > 0);
-    if (locked) return locked;
+    /* こだわりアイテムを うしなって いたら ロックを とかす */
+    if (!choiceItems.includes(foe.heldItem)) {
+      foe.choiceLock = null;
+    } else {
+      const locked = foe.moves.find(m => m.id === foe.choiceLock && m.pp > 0);
+      /* ロックした わざの PPが 0 なら わるあがき */
+      return locked || null;
+    }
   }
   const usable = foe.moves.filter(m => m.pp > 0 && MOVES[m.id]);
   if (!usable.length) return null;
@@ -2204,7 +2258,10 @@ function chooseEnemyMove() {
       ? 0.55 + 0.45 * clamp(aiMoveAccuracy(m.id, mv) / 100, 0, 1) : 1;
     return { m, s: s * statusAccMul * (0.85 + Math.random() * 0.3) };
   }).sort((a, b) => b.s - a.s);
-  return scored[0] ? scored[0].m : usable[0];
+  const chosen = scored[0] ? scored[0].m : usable[0];
+  /* こだわりアイテム: つかった わざに ロックする */
+  if (chosen && choiceItems.includes(foe.heldItem)) foe.choiceLock = chosen.id;
+  return chosen;
 }
 
 /* ============================================================
@@ -2715,7 +2772,10 @@ async function handleVictory() {
       return;
     }
   } else {
-    const coins = ri(st.enemy.level * 4 * WILD_MONEY_MUL, st.enemy.level * 8 * WILD_MONEY_MUL);
+    const lv = Math.max(1, Number(st.enemy.level) || 1);
+    const lo = Math.round(Math.pow(lv, WILD_MONEY_EXP) * WILD_MONEY_LO);
+    const hi = Math.round(Math.pow(lv, WILD_MONEY_EXP) * WILD_MONEY_HI);
+    const coins = ri(lo, Math.max(lo, hi));
     G.money += coins;
     await say(`しょうりきんとして ${coins}パチ ひろった。`);
   }

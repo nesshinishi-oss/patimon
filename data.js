@@ -660,7 +660,7 @@ const SPECIES = {
   },
   dokudokusu: {
     id:'dokudokusu', name:'ドクドクス', types:['poison','bug'],
-    base:{hp:72,atk:82,def:73,spa:68,spd:73,spe:86},
+    base:{hp:102,atk:122,def:73,spa:128,spd:123,spe:86},
     catch:124, exp:100, growth:'fast', ability:'keeneye',
     from:'dokudoku', evoStage:2,
     learn:[[1,'poisonsting'],[1,'tackle'],[5,'stringshot'],[9,'bugbite'],[13,'sludge'],[18,'toxic'],[22,'sludgebomb'],[26,'poisonjab'],[31,'xscissor'],
@@ -678,7 +678,7 @@ const SPECIES = {
   },
   kazeppone: {
     id:'kazeppone', name:'カゼッポーネ', types:['normal','flying'],
-    base:{hp:66,atk:74,def:60,spa:61,spd:60,spe:106},
+    base:{hp:136,atk:124,def:60,spa:61,spd:120,spe:153},
     catch:143, exp:82, growth:'mediumFast', ability:'owntempo',
     from:'kazeppo', evoStage:2,
     learn:[[1,'growl'],[1,'peck'],[5,'quickattack'],[10,'wingattack'],[15,'aerialace'],[20,'roost'],[26,'bravebird'],[32,'fly'],[44,'headbutt'],[52,'hyperbeam'],
@@ -2646,7 +2646,7 @@ const TRAINERS = {
   rival1: {
     name:'ライバル パチロー',
     color:'#e8845c',
-    team:[['pijonking',37],['cloudram',38],['kameel',39]],
+    team:[['pijonking',37],['sandpanic',38],['kaminarinbou',39]],
     reward:4200,
     pre:'よお、バッジ 2こ おめでとう。でも おれは もっと さきを いってるぜ。ここで おれの いまの つよさ、みせてやる！',
     lose:'ちっ… おれの ほうが まけてたのか。',
@@ -2655,7 +2655,7 @@ const TRAINERS = {
   rival2: {
     name:'ライバル パチロー',
     color:'#e8845c',
-    team:[['pijonking',62],['cloudram',63],['kameelking',64],['kazardon',65]],
+    team:[['honooou',62],['morinoking',63],['mizugamikami',64],['thunderstorm',65]],
     reward:7000,
     pre:'また あったな。バッジ 4こか。おまえ、ほんとうに おいかけてくるじゃねえか。ここで きりあげてやる！',
     lose:'…まいった。おまえの パチモン、ほんとうに つよいな。',
@@ -2771,21 +2771,23 @@ const ITEMS = {
   maxelixir:   { name:'ピーピーマックス', price:4000, kind:'pp', ppFull:true, shop:true,
                  desc:'すべての わざの PPを すべて かいふくする。' },
   /* けいじゅけんアメ (6だんかい)
-     下位3種は パチモン島 (Lv1〜100)、上位3種は 幻影諸島 (Lv100〜200) 向け。
-     上位ほど 高いが 多くの けいけんちを あたえる。
-     バッジ数と パーティの さいだいレベルで かいものを せいげんする。 */
-  keijuken1:   { name:'けいじゅけんアメ・小', price:250, kind:'exp', exp:1200, req:{ badges:1 }, shop:true,
-                 desc:'けいけんち 1200。まだ ひよっこでも つかえる ちいさな アメ。' },
-  keijuken2:   { name:'けいじゅけんアメ・中', price:1200, kind:'exp', exp:6000, req:{ badges:3 }, shop:true,
-                 desc:'けいけんち 6000。ジムを 3つ こえた トレーナー向け。' },
-  keijuken3:   { name:'けいじゅけんアメ・大', price:4500, kind:'exp', exp:24000, req:{ badges:5 }, shop:true,
-                 desc:'けいけんち 24000。パチモン島の しゅうばんに おすすめ。' },
-  keijuken4:   { name:'けいじゅけんアメ・特', price:18000, kind:'exp', exp:100000, req:{ badges:6, level:95 }, shop:true,
-                 desc:'けいけんち 100000。幻影諸島の たびだちに。バッジ6こ・Lv95以上で かえる。' },
-  keijuken5:   { name:'けいじゅけんアメ・極', price:48000, kind:'exp', exp:280000, req:{ badges:8, level:115 }, shop:true,
-                 desc:'けいけんち 280000。幻影諸島の 中盤むけ。バッジ8こ・Lv115以上で かえる。' },
-  keijuken6:   { name:'けいじゅけんアメ・天', price:120000, kind:'exp', exp:700000, req:{ badges:10, level:135 }, shop:true,
-                 desc:'けいけんち 700000。四天王に いどむ さいごの ひとつ。バッジ10こ・Lv135以上で かえる。' },
+     あたえる けいけんちは つかう パチモンの レベルに あわせて ふえる。
+     どの レベルで つかっても ちょうど gainLevels ぶん レベルが あがるので、
+     低レベルで まとめ買いしても レベルが あがりすぎず、高レベルでも そだちやすい。
+     useMax の レベルに とどいた パチモンには つかえない（使いすぎ ぼうし）。
+     かいものは バッジ数で せいげんする。 */
+  keijuken1:   { name:'けいじゅけんアメ・小', price:800, kind:'exp', gainLevels:1, useMax:35, req:{ badges:1 }, shop:true,
+                 desc:'1レベルぶんの けいけんち。Lv35まで つかえる。' },
+  keijuken2:   { name:'けいじゅけんアメ・中', price:3200, kind:'exp', gainLevels:1.5, useMax:52, req:{ badges:2 }, shop:true,
+                 desc:'1.5レベルぶんの けいけんち。Lv52まで つかえる。' },
+  keijuken3:   { name:'けいじゅけんアメ・大', price:10000, kind:'exp', gainLevels:2, useMax:66, req:{ badges:4 }, shop:true,
+                 desc:'2レベルぶんの けいけんち。Lv66まで つかえる。' },
+  keijuken4:   { name:'けいじゅけんアメ・特', price:32000, kind:'exp', gainLevels:3, useMax:115, req:{ badges:6 }, shop:true,
+                 desc:'3レベルぶんの けいけんち。Lv115まで つかえる。' },
+  keijuken5:   { name:'けいじゅけんアメ・極', price:72000, kind:'exp', gainLevels:3.5, useMax:145, req:{ badges:8 }, shop:true,
+                 desc:'3.5レベルぶんの けいけんち。Lv145まで つかえる。' },
+  keijuken6:   { name:'けいじゅけんアメ・天', price:160000, kind:'exp', gainLevels:5, useMax:200, req:{ badges:10 }, shop:true,
+                 desc:'5レベルぶんの けいけんち。Lv200まで つかえる。' },
   /* バトルよう */
   xattack:     { name:'プラスパワー', price:500, kind:'battle', stat:'atk', stages:1, shop:true, desc:'せんとうちゅう こうげきを 1だんかい あげる。' },
   xdefense:    { name:'ディフェンダー', price:550, kind:'battle', stat:'def', stages:1, shop:true, desc:'せんとうちゅう ぼうぎょを 1だんかい あげる。' },
@@ -2793,7 +2795,7 @@ const ITEMS = {
   xspeed:      { name:'スピーダー', price:350, kind:'battle', stat:'spe', stages:1, shop:true, desc:'せんとうちゅう すばやさを 1だんかい あげる。' },
   /* たいせつなもの */
   oldrod:      { name:'つりざお', price:500, kind:'key', shop:true, desc:'みずの まえで つかうと パチモンが つれる。' },
-  expall:      { name:'がくしゅうそうち', price:3000, kind:'key', shop:true, desc:'もっていると ひかえの パチモンへの けいけんちが 75%から 100%に なる。' },
+  expall:      { name:'がくしゅうそうち', price:10000, kind:'key', shop:true, desc:'もっていると ひかえの パチモンへの けいけんちが 75%から 100%に なる。' },
   bicycle:     { name:'じてんしゃ', price:0, kind:'key', shop:false, desc:'バッジ2こで もらえる。バッグから のりおり すると、いどうが 1.5ばいに なる。' },
   /* もちもの */
   leftovers:   { name:'たべのこし', price:4000, kind:'held', shop:true, desc:'ターンごとに HPを 1/16 かいふくする。' },

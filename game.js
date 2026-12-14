@@ -853,6 +853,10 @@ const LAKES = [
 
 let map = [];
 const CHUNK = 24;
+/* 画面に うつる 24×24 タイルの チャンクを キャッシュする。
+   ぜんぶ ためると メモリを おおく つかうので、古いものから すてる (LRU)。
+   1チャンク = 864×864 px なので、24こで およそ 72MB。 */
+const TERRAIN_CHUNK_MAX = 24;
 const terrainChunks = new Map();
 let gateNoticeAt = 0;
 
@@ -1419,7 +1423,12 @@ function bakeTerrain() {
 function getTerrainChunk(cx, cy) {
   const key = cx + ',' + cy;
   let cv = terrainChunks.get(key);
-  if (cv) return cv;
+  if (cv) {
+    /* つかった チャンクを いちばん 新しい いちに うつす */
+    terrainChunks.delete(key);
+    terrainChunks.set(key, cv);
+    return cv;
+  }
   cv = document.createElement('canvas');
   cv.width = CHUNK * TILE;
   cv.height = CHUNK * TILE;
@@ -1434,6 +1443,10 @@ function getTerrainChunk(cx, cy) {
     if (b.x < x1 && b.x + b.w > x0 && b.y < y1 && b.y + b.h > y0) drawBuilding(c, b);
   }
   terrainChunks.set(key, cv);
+  if (terrainChunks.size > TERRAIN_CHUNK_MAX) {
+    const oldest = terrainChunks.keys().next().value;
+    terrainChunks.delete(oldest);
+  }
   return cv;
 }
 
@@ -2544,6 +2557,7 @@ function renderWorld(now) {
 
 /* ---------------- メイン ループ ---------------- */
 let lastFrame = performance.now();
+let lastThumbPaint = 0;
 function loop(now) {
   const dt = Math.min(50, now - lastFrame);
   lastFrame = now;
@@ -2553,7 +2567,13 @@ function loop(now) {
     renderWorld(now);
   }
   if (G.screen === 'title' || G.screen === 'intro') {
-    $$('.tsp').forEach(cv => paintThumb(cv));
+    /* タイトルの スプライトは ゆっくりで じゅうぶん。
+       60fpsで 描きなおさず、およそ 12fpsに おさえる。
+       イントロ中は タイトルが かくれているので 描かない。 */
+    if (G.screen === 'title' && now - lastThumbPaint >= 80) {
+      lastThumbPaint = now;
+      $$('.tsp').forEach(cv => paintThumb(cv));
+    }
     if (G.screen === 'intro') {
       const pc = $('#prof-canvas');
       if (pc) {
@@ -3064,6 +3084,15 @@ async function talkToNpc(npc) {
         await dialog(`よくきた。だが、バッジが ${npc.requiresBadges}こ ないと しょうぶ できない。いまは ${G.badges.length}こだ。`, def.name);
         return;
       }
+      /* 最終決戦は、みちの とちゅうの 2回の しょうぶを すませてから。
+         1回目・2回目を とばして 先に すすめる ことは できない。 */
+      if (npc.trainer === 'rival' && !(G.flags.trainer_rival1 && G.flags.trainer_rival2)) {
+        const next = !G.flags.trainer_rival1
+          ? 'みなと町に いる おれ（1回目）'
+          : 'かみなり台地の 東に いる おれ（2回目）';
+        await dialog(`おれとの しょうぶは まだ おわってない。まず ${next}を たおしてから こい。`, def.name);
+        return;
+      }
       await dialog(def.pre, def.name);
       await startTrainerBattle(npc.trainer);
     } else {
@@ -3098,6 +3127,19 @@ async function talkToNpc(npc) {
       } else {
         await dialog(`幻影諸島の バッジは いま ${Math.max(0, G.badges.length - 6)}こ。12こに そろえると 四天王の門が ひらくぞ。`, 'ハカセ');
         await dialog('四天王は 4人 れんぞく。しょうぶの あいだに かいふくは できない。どうぐを じゅうぶん よういして いけ。', 'ハカセ');
+      }
+      return;
+    }
+    if (G.badges.length >= 6) {
+      if (!G.flags.trainer_rival1) {
+        await dialog('6つの バッジを そろえたな！ だが、その まえに パチローが まっている。', 'ハカセ');
+        await dialog('つぎは みなと町へ。パチローの 1回目の しょうぶだ。かってから チャンピオンロードへ いこう。', 'ハカセ');
+      } else if (!G.flags.trainer_rival2) {
+        await dialog('パチローの 1回目を こえたか。だが、やつは まだ まけを みとめていない。', 'ハカセ');
+        await dialog('つぎは かみなり台地の 東へ。パチローの 2回目の しょうぶだ。', 'ハカセ');
+      } else {
+        await dialog('パチローとの 2回の しょうぶ、みごとだった。つぎは いよいよ 最終決戦だ。', 'ハカセ');
+        await dialog('チャンピオンロードの おくで パチローが まっている。6つの バッジと ここまでの 育成を しんじて いこう！', 'ハカセ');
       }
       return;
     }
@@ -3325,6 +3367,20 @@ function currentObjective() {
       return { key:s.key, title:s.title, text:s.text, target:s.target };
     }
   }
+  /* 6バッジを そろえても、パチローとの 1回目・2回目が すむまでは
+     最終決戦に いけない。いま たおすべき パチローを 案内する。 */
+  if (!G.flags.trainer_rival1) {
+    return {
+      key:'rival1', title:'パチロー（1回目）を たおす', target:mp(134,114),
+      text:'6つの バッジは そろった。まず みなと町に いる パチローと しょうぶしよう。',
+    };
+  }
+  if (!G.flags.trainer_rival2) {
+    return {
+      key:'rival2', title:'パチロー（2回目）を たおす', target:mp(119,19),
+      text:'つぎは かみなり台地の 東に いる パチローと しょうぶだ。',
+    };
+  }
   return { key:'rival', title:steps[6].title, text:steps[6].text, target:steps[6].target };
 }
 
@@ -3336,7 +3392,7 @@ function guideSteps() {
     { done: G.badges.includes('blaze'),   label:'ほのおの バッジ',  hint:'かざんの いただきの ジム / カエンジ（Lv53〜58）' },
     { done: G.badges.includes('thunder'), label:'いなずまの バッジ', hint:'かみなり台地の ジム / ライデン（Lv62〜66）' },
     { done: G.badges.includes('frost'),   label:'こおりの バッジ',  hint:'こおりの さかみちの ジム / ヒョウガ（Lv68〜72）' },
-    { done: !!G.flags.trainer_rival,      label:'ライバル パチロー', hint:'チャンピオンロード / バッジ6こ〜（Lv100）' },
+    { done: !!G.flags.trainer_rival,      label:'ライバル パチロー', hint:'チャンピオンロード / バッジ6こ＋1回目・2回目（Lv100）' },
     { done: G.badges.includes('sky'),     label:'そらの バッジ',    hint:'ガラスの入り江の ジム / ソラハ（Lv107〜112）' },
     { done: G.badges.includes('venom'),   label:'どくの バッジ',    hint:'ベノム霧林の ジム / ドクガ（Lv115〜120）' },
     { done: G.badges.includes('iron'),    label:'はがねの バッジ',  hint:'錆鉄の工場の ジム / テツザン（Lv123〜128）' },
@@ -3351,7 +3407,7 @@ function rivalSteps() {
   return [
     { done: !!G.flags.trainer_rival1, label:'パチロー 1回目', hint:'みなと町 / バッジ2こ〜（Lv37〜39）' },
     { done: !!G.flags.trainer_rival2, label:'パチロー 2回目', hint:'かみなり台地の 東 / バッジ4こ〜（Lv62〜65）' },
-    { done: !!G.flags.trainer_rival,  label:'パチロー 最終決戦', hint:'チャンピオンロード / バッジ6こ（Lv100）' },
+    { done: !!G.flags.trainer_rival,  label:'パチロー 最終決戦', hint:'チャンピオンロード / バッジ6こ・1回目と2回目を たおす（Lv100）' },
   ];
 }
 
@@ -4850,7 +4906,7 @@ function renderMenuTab(tab) {
       <div class="guide-clear">
         <b>クリア条件</b>
         <span>12この ジムバッジを あつめ、四天王 4人を れんぞくで たおして ミラージュマスターに なる。</span>
-        <small>西の 島: 6バッジ → チャンピオンロードの パチロー（Lv100）→ みなと町の フェリーで 幻影諸島へ。<br>
+        <small>西の 島: 6バッジ → パチロー 1回目・2回目 → チャンピオンロードの 最終決戦（Lv100）→ みなと町の フェリーで 幻影諸島へ。<br>
         幻影諸島: 6バッジ → 四天王の門。四天王は 全員 Lv180 で、回復・離脱なしの 4人 れんぞく。<br>
         <b>レベルに 上限は ない。</b> 納得が いくまで そだててから いどもう。</small>
       </div>
@@ -5076,8 +5132,34 @@ function shopLockReason(id) {
 async function useExpCandy(id, mon) {
   const it = ITEMS[id];
   if (!it || it.kind !== 'exp' || !mon) return { ok: false, msg: '…' };
+  const sp = SPECIES[mon.species];
+  if (!sp) return { ok: false, msg: '…' };
+  if (it.useMax && mon.level >= it.useMax) {
+    return { ok: false, msg: `${it.name}は Lv${it.useMax}まで の パチモンにしか つかえない！` };
+  }
+  /* つぎのレベルまでの けいけんちを 基準に する。
+     高レベルほど あたえる けいけんちも ふえるので、
+     後半でも アメが すぐに 役に たたなく ならない。 */
+  let gain = Number(it.exp) || 0;
+  if (it.gainLevels) {
+    /* gainLevels ぶんの レベルを ちょうど あげる けいけんち。
+       1.5 なら 1レベルぶん + つぎの はんぶん。 */
+    const whole = Math.floor(it.gainLevels);
+    const frac = it.gainLevels - whole;
+    gain = expForLevel(mon.level + whole, sp.growth) - expForLevel(mon.level, sp.growth) - (Number(mon.exp) || 0);
+    if (frac > 0) gain += Math.floor(expToNext(mon.level + whole, sp.growth) * frac);
+    gain = Math.max(0, Math.floor(gain));
+  }
+  /* useMax を こえない ように けいけんちを おさえる */
+  if (it.useMax) {
+    const room = expForLevel(it.useMax, sp.growth) - expForLevel(mon.level, sp.growth) - (Number(mon.exp) || 0);
+    gain = Math.min(gain, Math.max(0, room));
+  }
+  if (gain <= 0) {
+    return { ok: false, msg: `${it.name}を つかっても これいじょう あがらない…` };
+  }
   const before = mon.level;
-  mon.exp += it.exp || 0;
+  mon.exp += gain;
   if (typeof levelUpLoop === 'function') {
     await levelUpLoop(mon);
   } else {
@@ -5094,7 +5176,7 @@ async function useExpCandy(id, mon) {
   const gained = mon.level - before;
   return {
     ok: true,
-    msg: `${monName(mon)} は ${it.name}で ${it.exp} EXP を えた！` +
+    msg: `${monName(mon)} は ${it.name}で ${gain} EXP を えた！` +
       (gained > 0 ? ` Lv${before} → Lv${mon.level}！` : ''),
   };
 }
@@ -5204,6 +5286,11 @@ function bindBag(body, rerender) {
     if (idx == null) return;
     const m = G.party[idx];
     const isExp = it.kind === 'exp';
+    if (isExp && it.useMax && m.level >= it.useMax) {
+      toast(`${it.name}は Lv${it.useMax}まで の パチモンにしか つかえない！`);
+      Sfx.pop();
+      return;
+    }
     /* なんこも つかう いみが あるのは 回復・けいけんちだけ。
        じょうたいかいふく・ひんしかいふくは 1こで じゅうぶん。 */
     const bulk = it.kind === 'heal' || it.kind === 'exp' || it.kind === 'pp';
