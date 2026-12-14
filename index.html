@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=48">
 <link rel="icon" href="data:,">
 </head>
 <body>
@@ -74,6 +74,16 @@
           <p id="slot-picker-sub"></p>
         </div>
         <div class="slot-list" id="slot-list"></div>
+        <div class="slot-code-box hidden" id="slot-code-box">
+          <div class="slot-code-title">セーブコードから つづく</div>
+          <p class="slot-code-desc">「システム」で ひかえた <b>数字の セーブコード</b> を はりつけると、その つづきから あそべます。</p>
+          <textarea class="save-code-text" id="slot-code-input" spellcheck="false" autocomplete="off" placeholder="ここに 数字の セーブコードを はりつける"></textarea>
+          <div class="slot-code-row">
+            <button class="btn btn-yellow" id="slot-code-load">この コードで つづく</button>
+            <button class="btn btn-blue" id="slot-code-paste">はりつける</button>
+          </div>
+          <div class="slot-code-msg" id="slot-code-msg"></div>
+        </div>
         <div class="slot-picker-foot">
           <p class="kbd-note">↑↓ ・ Enter で選ぶ ・ Esc で戻る</p>
           <button class="btn btn-blue" id="btn-slot-back">戻る</button>
@@ -221,14 +231,14 @@
   <div id="screen-flash"></div>
 </div>
 
-<script src="data.js?v=47"></script>
-<script src="mirage-data.js?v=47"></script>
-<script src="sprites.js?v=47"></script>
-<script src="mirage-sprites.js?v=47"></script>
-<script src="visuals.js?v=47"></script>
-<script src="game.js?v=47"></script>
-<script src="mirage-world.js?v=47"></script>
-<script src="battle.js?v=47"></script>
-<script src="online.js?v=47"></script>
+<script src="data.js?v=48"></script>
+<script src="mirage-data.js?v=48"></script>
+<script src="sprites.js?v=48"></script>
+<script src="mirage-sprites.js?v=48"></script>
+<script src="visuals.js?v=48"></script>
+<script src="game.js?v=48"></script>
+<script src="mirage-world.js?v=48"></script>
+<script src="battle.js?v=48"></script>
+<script src="online.js?v=48"></script>
 </body>
 </html>

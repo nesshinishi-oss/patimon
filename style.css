@@ -162,6 +162,24 @@ body.kbd-nav .dex-cell:focus {
 .slot-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; color: var(--sub); margin-top: 4px; }
 .slot-date { font-size: 10px; color: #6b76a8; margin-top: 3px; }
 .slot-del { flex: none; padding: 6px 10px; font-size: 11px; }
+.slot-code-box {
+  margin-top: 16px; padding: 12px 14px;
+  border: 2px solid var(--line); border-radius: 14px;
+  background: rgba(10, 14, 36, .82);
+}
+.slot-code-title { font-size: 14px; color: var(--yellow); letter-spacing: .04em; }
+.slot-code-desc { font-size: 11px; color: var(--sub); line-height: 1.7; margin-top: 4px; }
+.slot-code-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.slot-code-msg { font-size: 11px; color: #e8a0a0; margin-top: 6px; min-height: 1em; }
+.save-code-text {
+  display: block; width: 100%; margin-top: 8px;
+  min-height: 88px; max-height: 220px; resize: vertical;
+  background: rgba(4, 8, 24, .9); color: #cfe3ff;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 10px; font-family: ui-monospace, monospace;
+  font-size: 11px; line-height: 1.5; word-break: break-all;
+}
+.save-code-meta { font-size: 10px; color: var(--sub); margin-top: 4px; }
 .slot-picker-foot { text-align: center; margin-top: 16px; }
 .slot-picker-foot .kbd-note { margin-bottom: 10px; }
 .slot-save-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }

@@ -2653,6 +2653,20 @@ window.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   const isArrow = k === 'arrowup' || k === 'arrowdown' || k === 'arrowleft' || k === 'arrowright';
 
+  /* コードの はりつけなど、入力ちゅうは キーを ゲームに とられない */
+  const ae = document.activeElement;
+  const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA'
+    || ae.tagName === 'SELECT' || ae.isContentEditable);
+  if (typing) {
+    if (k === 'escape') {
+      if (modalOpen && !modalLocked) { e.preventDefault(); closeModal(); return; }
+      if (G.screen === 'title' && !$('#slot-picker').classList.contains('hidden')) {
+        e.preventDefault(); closeSlotPicker(); return;
+      }
+    }
+    return;
+  }
+
   /* キーリピートで れんぞく はつどう しない (Enter ながおし たいさく) */
   if (e.repeat) {
     if (isArrow || k === 'enter' || k === ' ' || k === 'e' || k === 'tab') e.preventDefault();
@@ -4901,11 +4915,14 @@ function renderMenuTab(tab) {
       </div>
       <div class="sys-row">
         <button class="btn btn-yellow" id="sys-save">スロット${activeSlot}に きろくする</button>
+        <button class="btn btn-blue" id="sys-code">セーブコード</button>
         <button class="btn ${Sfx.muted ? '' : 'btn-blue'}" id="sys-mute">${Sfx.muted ? 'サウンド: OFF' : 'サウンド: ON'}</button>
         <button class="btn btn-red" id="sys-reset">このスロットを けして タイトルへ</button>
       </div>
+      <p class="slot-save-note">「セーブコード」は いまの セーブを 数字に したものです。メモして おけば、べつの ブラウザや きかいでも 「つづきから」から つづけられます。</p>
       <p style="margin-top:14px;font-size:11px;color:#5a67b5">パチモン © 2026 パチもん製作委員会 — 本家とは いっさい カンケイありません。</p>`;
     $('#sys-save').addEventListener('click', () => { saveGame(); renderMenuTab('system'); });
+    $('#sys-code').addEventListener('click', showSaveCode);
     $('#sys-mute').addEventListener('click', () => { Sfx.toggle(); renderMenuTab('system'); });
     body.querySelectorAll('[data-msg-speed]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -5557,16 +5574,13 @@ function deleteSlot(n) {
   }
   updateTitleButtons();
 }
-function saveGame(silent = false, slot = activeSlot) {
-  if (!G.started) return;
-  /* ネットたいせん中は Lv50 の コピーが G.party に 入っているので セーブしない。
-     たいせん終了時は パーティを もどした あとに セーブされる。 */
-  if (B && B.pvp && !B.over) return;
-  slot = clampSlot(slot);
+/* いまの ようすを セーブデータ (JSONに できる オブジェクト) に する。
+   スロットへの ほぞんと セーブコードの 書き出しで おなじ 形を つかう。 */
+function buildSaveData() {
   /* 秘密の館の チャレンジ中は、もとの パーティを 保存する。
      チャレンジの 途中経過は のこさず、最高記録だけを ひきつぐ。 */
   const savingParty = secretRun && secretRun.active ? secretRun.originalParty : G.party;
-  const data = {
+  return {
     v: 1,
     balance: STAT_FORMULA_VERSION,
     mapScale: MAP_SCALE,
@@ -5583,6 +5597,14 @@ function saveGame(silent = false, slot = activeSlot) {
     playTime: Math.floor(G.playTime),
     secretBest: Math.max(0, Math.floor(Number(G.secretBest) || 0)),
   };
+}
+function saveGame(silent = false, slot = activeSlot) {
+  if (!G.started) return;
+  /* ネットたいせん中は Lv50 の コピーが G.party に 入っているので セーブしない。
+     たいせん終了時は パーティを もどした あとに セーブされる。 */
+  if (B && B.pvp && !B.over) return;
+  slot = clampSlot(slot);
+  const data = buildSaveData();
   try {
     localStorage.setItem(slotKey(slot), JSON.stringify(data));
     activeSlot = slot;
@@ -5590,9 +5612,10 @@ function saveGame(silent = false, slot = activeSlot) {
     if (!silent) { toast(`スロット${slot}に きろくした！`); Sfx.heal(); }
   } catch (e) { if (!silent) toast('セーブに しっぱいした…'); }
 }
-function loadGame(slot = activeSlot) {
-  const data = readSlot(slot);
-  if (!data) return false;
+/* よみこんだ セーブデータを ゲームに あてはめる。
+   スロットからの よみこみと、セーブコードからの よみこみで つかう。 */
+function applySaveData(data, slot = activeSlot) {
+  if (!data || data.v !== 1) return false;
   secretRun = null;
   const migrateHp = !(Number(data.balance) >= STAT_FORMULA_VERSION);
   G.party = (data.party || []).filter(d => d && SPECIES[d.species]).map(d => hydrateMon(d, migrateHp));
@@ -5644,6 +5667,143 @@ function loadGame(slot = activeSlot) {
   activeSlot = clampSlot(slot);
   writeActiveSlot(activeSlot);
   return true;
+}
+function loadGame(slot = activeSlot) {
+  const data = readSlot(slot);
+  if (!data) return false;
+  return applySaveData(data, slot);
+}
+
+/* ---------- セーブコード (数字だけ) ---------- */
+/* セーブデータの JSON を UTF-8 の バイト列に して、
+   6バイトずつ 15けたの 10進数に なおして つなげる。
+   さいしょの 1けたは さいごの かたまりの バイト数 (1〜6)。 */
+function bytesToSaveCode(bytes) {
+  const lastLen = (bytes.length % 6) || 6;
+  let out = String(lastLen);
+  for (let i = 0; i < bytes.length; i += 6) {
+    let v = 0;
+    for (let j = 0; j < 6; j++) {
+      v = v * 256 + (i + j < bytes.length ? bytes[i + j] : 0);
+    }
+    out += String(v).padStart(15, '0');
+  }
+  return out;
+}
+function bytesFromSaveCode(code) {
+  const digits = String(code || '').replace(/\D/g, '');
+  if (digits.length < 16) return null;
+  const lastLen = Number(digits[0]);
+  if (!(lastLen >= 1 && lastLen <= 6)) return null;
+  const body = digits.slice(1);
+  if (!body.length || body.length % 15 !== 0) return null;
+  const groups = body.length / 15;
+  const out = [];
+  for (let g = 0; g < groups; g++) {
+    const chunk = body.slice(g * 15, g * 15 + 15);
+    const v = Number(chunk);
+    if (!/^\d{15}$/.test(chunk) || !Number.isSafeInteger(v) || v > 0xFFFFFFFFFFFF) return null;
+    const take = (g === groups - 1) ? lastLen : 6;
+    for (let k = 0; k < 6; k++) {
+      const b = Math.floor(v / Math.pow(256, 5 - k)) % 256;
+      if (k < take) out.push(b);
+    }
+  }
+  return Uint8Array.from(out);
+}
+function encodeSaveCode(data) {
+  try {
+    const json = JSON.stringify(data);
+    return bytesToSaveCode(new TextEncoder().encode(json));
+  } catch (e) { return ''; }
+}
+function decodeSaveCode(code) {
+  const bytes = bytesFromSaveCode(code);
+  if (!bytes || !bytes.length) return null;
+  try {
+    const json = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    const data = JSON.parse(json);
+    return (data && data.v === 1) ? data : null;
+  } catch (e) { return null; }
+}
+async function copyTextToClipboard(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    ta.style.pointerEvents = 'none';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+/* いまの セーブを 数字の コードで ひょうじする */
+function showSaveCode() {
+  if (!G.started) { toast('まだ セーブが ないよ。'); return; }
+  const code = encodeSaveCode(buildSaveData());
+  if (!code) { toast('セーブコードを つくれなかった…'); return; }
+  Sfx.click();
+  openModal('セーブコード', `
+    <p class="learn-note">いまの セーブを <b>数字だけの コード</b> に しました。<br>
+      コピーして メモして おけば、べつの ブラウザや きかいでも
+      「つづきから」 →「コードで つづく」で はりつけて あそべます。</p>
+    <p class="learn-note" style="color:#e8a0a0">この コードは セーブデータ そのものです。ひとに おしえないでね。</p>
+    <textarea class="save-code-text" id="save-code-text" readonly spellcheck="false">${code}</textarea>
+    <div class="save-code-meta">${code.length}けた</div>
+    <div class="learn-actions">
+      <button class="btn btn-yellow" id="save-code-copy">コピー</button>
+      <button class="btn btn-blue" id="save-code-close">とじる</button>
+    </div>`);
+  const ta = $('#save-code-text');
+  const copyBtn = $('#save-code-copy');
+  if (copyBtn) copyBtn.addEventListener('click', async () => {
+    const ok = await copyTextToClipboard(code);
+    Sfx.click();
+    if (ok) { toast('セーブコードを コピーした！'); return; }
+    if (ta) { ta.focus(); ta.select(); }
+    toast('コピー できなかった… せんたくして Ctrl+C してね');
+  });
+  const closeBtn = $('#save-code-close');
+  if (closeBtn) closeBtn.addEventListener('click', () => { Sfx.click(); closeModal(); });
+  setTimeout(() => { if (ta) { ta.focus(); ta.select(); } }, 30);
+}
+
+/* セーブコードを はりつけて つづきから あそぶ */
+function importSaveCode() {
+  const ta = $('#slot-code-input');
+  const msg = $('#slot-code-msg');
+  const code = (ta && ta.value || '').replace(/\D/g, '');
+  const fail = text => {
+    if (msg) msg.textContent = text;
+    toast(text);
+    Sfx.pop();
+  };
+  if (!code) return fail('セーブコードを いれてね。');
+  if (code.length < 16) return fail('セーブコードが みじかすぎるよ…');
+  const data = decodeSaveCode(code);
+  if (!data) return fail('セーブコードが まちがっている ようです…');
+  const slot = clampSlot(activeSlot);
+  if (readSlot(slot) && !confirm(`スロット${slot}の レポートに うわがきして よろしい？`)) return;
+  if (!applySaveData(data, slot)) return fail('セーブを よみこめなかった…');
+  saveGame(true, slot);
+  if (msg) msg.textContent = '';
+  if (ta) ta.value = '';
+  closeSlotPicker();
+  setScreen('world');
+  showZone(currentZoneName());
+  toast(`セーブコードから つづき！ スロット${slot}`);
+  Sfx.heal();
 }
 
 /* ============================================================
@@ -5890,14 +6050,22 @@ function fmtSaveDate(ts) {
 }
 function updateTitleButtons() {
   const b = $('#btn-continue');
-  if (b) b.disabled = !hasAnySave();
+  /* ローカルに セーブが なくても、セーブコードから つづけられる */
+  if (b) b.disabled = false;
 }
 function openSlotPicker(mode) {
   slotPickerMode = mode;
   $('#title-screen').classList.add('slot-mode');
   $('#slot-picker').classList.remove('hidden');
   renderSlotPicker();
-  setTimeout(() => { focusFirst($('#slot-list')) || focusFirst($('#slot-picker')); }, 0);
+  setTimeout(() => {
+    /* セーブが ないときは、コードの 入力らんへ フォーカス */
+    if (mode !== 'new' && !hasAnySave()) {
+      const ta = $('#slot-code-input');
+      if (ta) { ta.focus({ preventScroll: true }); return; }
+    }
+    focusFirst($('#slot-list')) || focusFirst($('#slot-picker'));
+  }, 0);
 }
 function closeSlotPicker() {
   $('#title-screen').classList.remove('slot-mode');
@@ -5911,6 +6079,8 @@ function closeSlotPicker() {
 }
 function renderSlotPicker() {
   const isNew = slotPickerMode === 'new';
+  const imp = $('#slot-code-box');
+  if (imp) imp.classList.toggle('hidden', isNew);
   $('#slot-picker-title').textContent = isNew ? 'どの スロットで はじめる？' : 'どの レポートを つづける？';
   $('#slot-picker-sub').textContent = isNew
     ? 'えらんだ スロットに セーブします。ほかの スロットは そのまま のこります。'
@@ -6006,6 +6176,19 @@ function init() {
   $('#btn-bike').addEventListener('click', () => toggleBike());
   $('#btn-continue').addEventListener('click', () => { Sfx.click(); openSlotPicker('continue'); });
   $('#btn-slot-back').addEventListener('click', () => { Sfx.click(); closeSlotPicker(); });
+  const codeLoad = $('#slot-code-load');
+  if (codeLoad) codeLoad.addEventListener('click', () => { Sfx.click(); importSaveCode(); });
+  const codePaste = $('#slot-code-paste');
+  if (codePaste) codePaste.addEventListener('click', async () => {
+    const ta = $('#slot-code-input');
+    if (!ta) return;
+    let text = '';
+    try {
+      if (navigator.clipboard && navigator.clipboard.readText) text = await navigator.clipboard.readText();
+    } catch (e) {}
+    if (text) { ta.value = text; Sfx.click(); toast('はりつけた！'); }
+    else { ta.focus(); toast('Ctrl+V で はりつけてね'); }
+  });
   $('#slot-picker').addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); closeSlotPicker(); }
   });
